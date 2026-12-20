@@ -1,0 +1,3711 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Trail Studio">
+  <meta name="theme-color" id="metaThemeColor" content="#F2EFE7">
+  <title>Trail Studio — Métis Trail 2027 (iPhone 13)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. TOKENS DESIGN SYSTEM (NATURE & TRAIL — ZERO #FFF / ZERO #000)
+       ========================================================================== */
+    :root, [data-theme="light"] {
+      --bg-canvas: #F2EFE7;
+      --bg-surface: #FAF8F2;
+      --bg-surface-alt: #E9E4D8;
+      --bg-glass: rgba(250, 248, 242, 0.86);
+      --bg-widget-hero: #153124;
+      --bg-widget-hero-soft: rgba(242, 239, 231, 0.09);
+
+      --text-primary: #14241D;
+      --text-secondary: #52635A;
+      --text-tertiary: #7B8A81;
+      --text-on-hero: #F2EFE7;
+      --text-on-hero-muted: rgba(242, 239, 231, 0.68);
+
+      --accent-forest: #173F2D;
+      --accent-lime: #C5E82E;
+      --accent-lime-ink: #13241B;
+      --accent-ochre: #D4843A;
+      --accent-danger: #B84A39;
+      --accent-slate: #4A7C7E;
+
+      --border-subtle: rgba(20, 36, 29, 0.09);
+      --border-strong: rgba(20, 36, 29, 0.16);
+      --border-hero: rgba(242, 239, 231, 0.12);
+
+      --shadow-card: 0 8px 24px -10px rgba(20, 36, 29, 0.09), 0 1px 2px rgba(20, 36, 29, 0.04);
+      --shadow-floating: 0 18px 42px -14px rgba(20, 36, 29, 0.22);
+
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-pill: 999px;
+
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+      --font-display: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #101714;
+      --bg-surface: #18221D;
+      --bg-surface-alt: #212E28;
+      --bg-glass: rgba(24, 34, 29, 0.88);
+      --bg-widget-hero: #0D1411;
+      --bg-widget-hero-soft: rgba(236, 232, 221, 0.08);
+
+      --text-primary: #ECE8DD;
+      --text-secondary: #8FA096;
+      --text-tertiary: #63756B;
+      --text-on-hero: #ECE8DD;
+      --text-on-hero-muted: rgba(236, 232, 221, 0.64);
+
+      --accent-forest: #245B42;
+      --accent-lime: #CBEB3B;
+      --accent-lime-ink: #101714;
+      --accent-ochre: #E1954E;
+      --accent-danger: #D96452;
+      --accent-slate: #5FA0A3;
+
+      --border-subtle: rgba(236, 232, 221, 0.09);
+      --border-strong: rgba(236, 232, 221, 0.17);
+      --border-hero: rgba(236, 232, 221, 0.11);
+
+      --shadow-card: 0 10px 28px -12px rgba(8, 12, 10, 0.50), inset 0 1px 0 rgba(236, 232, 221, 0.05);
+      --shadow-floating: 0 22px 50px -14px rgba(8, 12, 10, 0.68);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE IPHONE 13 (390 x 844 px)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      overflow-x: hidden;
+      transition: background-color 260ms var(--ease-smooth), color 260ms var(--ease-smooth);
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.025;
+      mix-blend-mode: multiply;
+    }
+    [data-theme="dark"] .grain-overlay {
+      opacity: 0.032;
+      mix-blend-mode: screen;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.94;
+      margin: 0;
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       3. COQUE MOBILE NATIVE IPHONE 13
+       ========================================================================== */
+    .phone-shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(156px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-forest);
+      color: var(--accent-lime);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      line-height: 0.92;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .icon-pill-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: inline-grid;
+      place-items: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 160ms var(--ease-expo);
+    }
+    .icon-pill-btn:active { transform: scale(0.93); }
+
+    .week-bar-sticky {
+      position: sticky;
+      top: calc(8px + env(safe-area-inset-top));
+      z-index: 45;
+    }
+
+    .week-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .week-btn {
+      min-height: 40px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 200ms ease, color 200ms ease, transform 140ms var(--ease-expo);
+    }
+    .week-btn:active { transform: scale(0.95); }
+    .week-btn.active {
+      background: var(--accent-forest);
+      color: var(--accent-lime);
+      box-shadow: 0 3px 10px rgba(20, 36, 29, 0.14);
+    }
+    [data-theme="dark"] .week-btn.active {
+      background: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+
+    /* ==========================================================================
+       4. COMPOSANTS PARTAGÉS, BOUTONS & PILULES
+       ========================================================================== */
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .pill-tag.on-hero {
+      background: var(--bg-widget-hero-soft);
+      color: var(--accent-lime);
+    }
+    .pill-tag.lime {
+      background: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+    .pill-tag.ochre {
+      background: rgba(212, 132, 58, 0.18);
+      color: var(--accent-ochre);
+    }
+    .pill-tag.slate {
+      background: rgba(74, 124, 126, 0.18);
+      color: var(--accent-slate);
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-lime);
+      color: var(--accent-lime-ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 160ms var(--ease-expo);
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-icon-hero {
+      min-width: 46px;
+      min-height: 46px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-widget-hero-soft);
+      color: var(--text-on-hero);
+      display: inline-grid;
+      place-items: center;
+      transition: transform 160ms var(--ease-expo);
+    }
+    .btn-icon-hero:active { transform: scale(0.94); }
+
+    .btn-subtle {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-subtle);
+      transition: transform 160ms var(--ease-expo);
+    }
+    .btn-subtle:active { transform: scale(0.97); }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 260ms var(--ease-smooth), border-color 260ms var(--ease-smooth);
+    }
+
+    .card-hero {
+      background: var(--bg-widget-hero);
+      color: var(--text-on-hero);
+      border: 1px solid var(--border-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-hero::after {
+      content: "";
+      position: absolute;
+      top: -45px;
+      right: -45px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197, 232, 46, 0.14) 0%, rgba(197, 232, 46, 0) 70%);
+      pointer-events: none;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      line-height: 0.96;
+      margin: 3px 0 0;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stagger-item {
+      animation: cardEnter 420ms var(--ease-expo) both;
+      animation-delay: calc(var(--i, 0) * 42ms);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       5. VUE ACCUEIL (PROCHAINE SÉANCE, ANNEAUX, D+, MACROCYCLES)
+       ========================================================================== */
+    .next-session-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 11px 0;
+      margin: 10px 0 12px;
+      border-top: 1px solid var(--border-hero);
+      border-bottom: 1px solid var(--border-hero);
+    }
+
+    .mini-stat-label {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-on-hero-muted);
+      display: block;
+    }
+
+    .mini-stat-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-on-hero);
+    }
+
+    .rings-layout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .ring-tile {
+      background: var(--bg-widget-hero-soft);
+      border: 1px solid var(--border-hero);
+      border-radius: 16px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .ring-svg-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(242, 239, 231, 0.14);
+      stroke-width: 7;
+    }
+
+    .ring-value {
+      fill: none;
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 820ms var(--ease-expo);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-pct {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-on-hero);
+    }
+
+    .ring-metric {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text-on-hero);
+    }
+
+    .ring-sub {
+      font-size: 0.64rem;
+      color: var(--text-on-hero-muted);
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-alt);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent-forest), var(--accent-lime));
+      transition: width 600ms var(--ease-expo);
+    }
+
+    .gps-banner {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: transform 160ms var(--ease-expo);
+    }
+    .gps-banner:active { transform: scale(0.98); }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-ochre);
+      flex-shrink: 0;
+    }
+    .status-dot.ready {
+      background: var(--accent-lime);
+      box-shadow: 0 0 0 3px rgba(197, 232, 46, 0.24);
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zones-bars {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .zone-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .zone-bar-track {
+      height: 36px;
+      background: var(--bg-surface-alt);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-end;
+      padding: 3px;
+    }
+
+    .zone-bar-fill {
+      width: 100%;
+      border-radius: 5px;
+      transition: height 650ms var(--ease-expo);
+    }
+
+    .zone-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .macro-carousel {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin: 0 -4px;
+      padding: 2px 4px;
+    }
+    .macro-carousel::-webkit-scrollbar { display: none; }
+
+    .macro-step {
+      flex: 0 0 80%;
+      scroll-snap-align: start;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .macro-step.current {
+      background: var(--bg-surface);
+      border-color: var(--accent-forest);
+      box-shadow: inset 0 0 0 1px var(--accent-forest);
+    }
+    [data-theme="dark"] .macro-step.current {
+      border-color: var(--accent-lime);
+      box-shadow: inset 0 0 0 1px var(--accent-lime);
+    }
+
+    /* ==========================================================================
+       6. VUE SÉANCES (OPTIMISÉE SALLE & SENTIER À 1 MAIN)
+       ========================================================================== */
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-expo);
+    }
+    .filter-chip:active { transform: scale(0.95); }
+    .filter-chip.active {
+      background: var(--accent-forest);
+      color: var(--text-on-hero);
+      border-color: transparent;
+    }
+    [data-theme="dark"] .filter-chip.active {
+      background: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+
+    .session-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .session-card.is-done {
+      border-color: rgba(23, 63, 45, 0.30);
+    }
+    [data-theme="dark"] .session-card.is-done {
+      border-color: rgba(203, 235, 59, 0.32);
+    }
+
+    .session-header {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 11px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .check-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 220ms var(--ease-spring), border-color 220ms ease, transform 160ms var(--ease-spring);
+    }
+    .check-circle:active { transform: scale(0.90); }
+    .check-circle.checked {
+      background: var(--accent-lime);
+      border-color: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+
+    .check-circle svg path {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 28;
+      transition: stroke-dashoffset 280ms var(--ease-expo);
+    }
+    .check-circle.checked svg path {
+      stroke-dashoffset: 0;
+    }
+
+    .session-summary {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .session-topline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .day-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .session-name {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .session-metrics-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+
+    .chevron-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: transform 300ms var(--ease-expo), background-color 180ms ease;
+    }
+    .session-card.expanded .chevron-wrap {
+      transform: rotate(180deg);
+      background: var(--bg-surface-alt);
+    }
+
+    .session-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 340ms var(--ease-smooth);
+    }
+    .session-card.expanded .session-drawer {
+      grid-template-rows: 1fr;
+    }
+
+    .session-drawer-inner {
+      overflow: hidden;
+    }
+
+    .session-body {
+      padding: 4px 14px 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .block-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .block-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      transition: opacity 180ms ease;
+    }
+    .block-item.done {
+      opacity: 0.62;
+    }
+
+    .mini-check {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      display: grid;
+      place-items: center;
+    }
+    .mini-check.checked {
+      background: var(--accent-forest);
+      border-color: var(--accent-forest);
+      color: var(--accent-lime);
+    }
+    [data-theme="dark"] .mini-check.checked {
+      background: var(--accent-lime);
+      border-color: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+
+    .block-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .block-phase {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .block-text {
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 2px;
+      line-height: 1.38;
+    }
+
+    .block-timer-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-forest);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-lime);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: transform 140ms var(--ease-expo);
+    }
+    .block-timer-btn:active { transform: scale(0.93); }
+    [data-theme="dark"] .block-timer-btn {
+      background: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+
+    .gut-box {
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: rgba(74, 124, 126, 0.10);
+      border: 1px solid rgba(74, 124, 126, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .gut-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .gut-pill {
+      min-height: 44px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: left;
+    }
+    .gut-pill.active {
+      border-color: var(--accent-slate);
+      background: var(--accent-slate);
+      color: var(--text-on-hero);
+    }
+
+    .log-panel {
+      background: var(--bg-surface-alt);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .input-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 16px;
+      outline: none;
+    }
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--accent-forest);
+    }
+    [data-theme="dark"] .field-input:focus, [data-theme="dark"] .field-textarea:focus {
+      border-color: var(--accent-lime);
+    }
+
+    .field-textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .rpe-scale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .rpe-btn {
+      min-height: 44px;
+      padding: 4px 2px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-secondary);
+      transition: transform 130ms var(--ease-spring), background-color 150ms ease;
+    }
+    .rpe-btn:active { transform: scale(0.92); }
+    .rpe-btn.selected {
+      background: var(--accent-forest);
+      color: var(--accent-lime);
+      border-color: transparent;
+    }
+    [data-theme="dark"] .rpe-btn.selected {
+      background: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+    .rpe-btn.selected.high {
+      background: var(--accent-ochre);
+      color: var(--accent-lime-ink);
+    }
+
+    .pace-highlight {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent-forest);
+    }
+    [data-theme="dark"] .pace-highlight {
+      color: var(--accent-lime);
+    }
+
+    .zone-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* ==========================================================================
+       7. VUE CHARGE : KPI, MONOTONIE, DOMS & CALIBRATION ALLURES / FC
+       ========================================================================== */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-box {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .kpi-big {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .monotony-bar {
+      position: relative;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent-forest) 0%, var(--accent-lime) 58%, var(--accent-ochre) 74%, var(--accent-danger) 100%);
+      margin: 8px 0 6px;
+    }
+
+    .monotony-marker {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 3px solid var(--text-primary);
+      transform: translate(-50%, -50%);
+      transition: left 420ms var(--ease-expo);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .doms-scale {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .doms-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: transform 130ms var(--ease-spring), background-color 150ms ease, color 150ms ease;
+    }
+    .doms-btn:active { transform: scale(0.92); }
+    .doms-btn.selected {
+      background: var(--accent-forest);
+      color: var(--accent-lime);
+      border-color: transparent;
+    }
+    [data-theme="dark"] .doms-btn.selected {
+      background: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+    .doms-btn.selected.warn {
+      background: var(--accent-ochre);
+      color: var(--accent-lime-ink);
+    }
+    .doms-btn.selected.alert {
+      background: var(--accent-danger);
+      color: var(--text-on-hero);
+    }
+
+    .zone-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .zone-row-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .zone-targets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .zone-target-chip {
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .zone-target-chip.is-live {
+      border-color: rgba(23, 63, 45, 0.28);
+    }
+    [data-theme="dark"] .zone-target-chip.is-live {
+      border-color: rgba(203, 235, 59, 0.32);
+    }
+
+    .zone-target-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .zone-target-val {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. VUE CARNET & CHECK-LIST
+       ========================================================================== */
+    .check-row {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .check-row.checked { opacity: 0.65; }
+
+    .journal-entry {
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* ==========================================================================
+       9. BARRE DE NAVIGATION BASSE IPHONE 13 (PILULE COULISSANTE)
+       ========================================================================== */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none;
+    }
+
+    .segmented-nav {
+      pointer-events: auto;
+      position: relative;
+      width: 100%;
+      max-width: 406px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 5px;
+      box-shadow: var(--shadow-floating);
+    }
+
+    .nav-pill-slider {
+      position: absolute;
+      top: 5px;
+      left: 0;
+      height: calc(100% - 10px);
+      border-radius: 21px;
+      background: var(--accent-forest);
+      transition: transform 380ms var(--ease-expo), width 380ms var(--ease-expo);
+      z-index: 0;
+    }
+    [data-theme="dark"] .nav-pill-slider {
+      background: var(--accent-lime);
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 1;
+      min-height: 52px;
+      padding: 5px 4px;
+      border-radius: 21px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: color 220ms ease;
+    }
+    .nav-btn.active {
+      color: var(--text-on-hero);
+    }
+    [data-theme="dark"] .nav-btn.active {
+      color: var(--accent-lime-ink);
+    }
+
+    /* ==========================================================================
+       10. LIVE ACTIVITY : MINUTEUR DE RÉCUPÉRATION IPHONE 13
+       ========================================================================== */
+    .live-timer {
+      position: fixed;
+      right: 14px;
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      z-index: 120;
+      background: var(--bg-widget-hero);
+      color: var(--text-on-hero);
+      border: 1px solid var(--border-hero);
+      border-radius: 28px;
+      box-shadow: var(--shadow-floating);
+      overflow: hidden;
+      transition: border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .live-timer.is-running:not(.open) {
+      border-color: var(--accent-lime);
+      box-shadow: 0 10px 30px -8px rgba(197, 232, 46, 0.38), var(--shadow-floating);
+    }
+
+    .live-timer-pill {
+      min-height: 52px;
+      padding: 6px 14px 6px 9px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-on-hero);
+    }
+
+    .timer-mini-ring {
+      width: 34px;
+      height: 34px;
+      transform: rotate(-90deg);
+    }
+
+    .live-timer-expanded {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+      padding: 16px;
+    }
+
+    .live-timer.open {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 406px;
+      border-radius: 26px;
+    }
+    .live-timer.open .live-timer-pill { display: none; }
+    .live-timer.open .live-timer-expanded { display: flex; }
+
+    .timer-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      border-radius: 11px;
+      background: var(--bg-widget-hero-soft);
+      color: var(--text-on-hero);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .preset-btn.active {
+      background: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+
+    /* ==========================================================================
+       11. TOAST & MODALE DE CONFIRMATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(136px + env(safe-area-inset-bottom));
+      width: calc(100% - 32px);
+      max-width: 380px;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+      background: var(--accent-forest);
+      color: var(--text-on-hero);
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow-floating);
+      transition: transform 280ms var(--ease-expo), opacity 220ms ease;
+    }
+    [data-theme="dark"] .toast {
+      background: var(--accent-lime);
+      color: var(--accent-lime-ink);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(16, 23, 20, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: grid; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 370px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-floating);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Grain minéral discret -->
+  <svg class="grain-overlay" aria-hidden="true">
+    <filter id="paperGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paperGrain)"></rect>
+  </svg>
+
+  <div class="phone-shell">
+    <!-- ======================================================================
+         EN-TÊTE IPHONE 13
+         ====================================================================== -->
+    <header class="app-header">
+      <div class="brand-mark">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18L9.5 7.5L14 14L17 10L21 18H3Z"/>
+            <path d="M7.5 11L9.5 12.5L11.5 10.5"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div class="brand-name">Trail Studio</div>
+          <div class="brand-sub">Métis Trail 2027 · 974 · Sans bâtons</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="pill-tag lime tabular" id="headerCountdown">J-305</span>
+        <button type="button" class="icon-pill-btn" id="themeToggleBtn" aria-label="Basculer le thème clair ou sombre">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SÉLECTEUR DE SEMAINE COLLANT (S1 À S4) -->
+    <div class="week-bar-sticky">
+      <div class="week-switcher" id="weekSwitcher" role="tablist" aria-label="Semaines du bloc"></div>
+    </div>
+
+    <!-- ======================================================================
+         VUE 1 : ACCUEIL
+         ====================================================================== -->
+    <section class="view-section active" id="view-dashboard">
+      <article class="card card-hero stagger-item" style="--i:0;" id="nextSessionCard"></article>
+
+      <article class="card card-hero stagger-item" style="--i:1;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow" style="color:var(--text-on-hero-muted);" id="heroWeekDates">Semaine 1 · 1 – 7 janv. 2027</span>
+            <h1 class="card-title" style="color:var(--text-on-hero);font-size:1.58rem;" id="heroWeekTitle">Fondation Aérobie</h1>
+          </div>
+          <span class="pill-tag on-hero" id="heroWeekBadge">+10% vol.</span>
+        </div>
+
+        <div class="rings-layout">
+          <div class="ring-tile">
+            <div class="ring-svg-wrap">
+              <svg class="ring-svg" viewBox="0 0 96 96">
+                <circle class="ring-track" cx="48" cy="48" r="39"></circle>
+                <circle class="ring-value" id="ringKm" cx="48" cy="48" r="39" stroke="var(--accent-lime)"></circle>
+              </svg>
+              <div class="ring-center"><span class="ring-pct" id="ringKmPct">0%</span></div>
+            </div>
+            <div class="ring-metric tabular" id="ringKmVal">0,0 km</div>
+            <div class="ring-sub tabular" id="ringKmTarget">sur 16,5 km</div>
+          </div>
+
+          <div class="ring-tile">
+            <div class="ring-svg-wrap">
+              <svg class="ring-svg" viewBox="0 0 96 96">
+                <circle class="ring-track" cx="48" cy="48" r="39"></circle>
+                <circle class="ring-value" id="ringElev" cx="48" cy="48" r="39" stroke="var(--accent-ochre)"></circle>
+              </svg>
+              <div class="ring-center"><span class="ring-pct" id="ringElevPct">0%</span></div>
+            </div>
+            <div class="ring-metric tabular" id="ringElevVal">0 m</div>
+            <div class="ring-sub tabular" id="ringElevTarget">sur 220 m D+</div>
+          </div>
+
+          <div class="ring-tile">
+            <div class="ring-svg-wrap">
+              <svg class="ring-svg" viewBox="0 0 96 96">
+                <circle class="ring-track" cx="48" cy="48" r="39"></circle>
+                <circle class="ring-value" id="ringSessions" cx="48" cy="48" r="39" stroke="var(--accent-slate)"></circle>
+              </svg>
+              <div class="ring-center"><span class="ring-pct" id="ringSessionsPct">0%</span></div>
+            </div>
+            <div class="ring-metric tabular" id="ringSessionsVal">0 / 7</div>
+            <div class="ring-sub">séances</div>
+          </div>
+        </div>
+      </article>
+
+      <button type="button" class="gps-banner stagger-item" style="--i:2;" id="openGpsCalibBtn">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span class="status-dot" id="gpsStatusDot"></span>
+          <div style="min-width:0;">
+            <div style="font-size:0.84rem;font-weight:700;" id="gpsStatusTitle">Allures estimées (10 km en 1h)</div>
+            <div style="font-size:0.74rem;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="gpsStatusSub">Appuyez pour calibrer vos allures &amp; FC dès réception GPS</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--text-secondary);">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+
+      <article class="card stagger-item" style="--i:3;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px;">
+          <div>
+            <span class="eyebrow">17 octobre 2027 · 20 ans révolus</span>
+            <div class="display-title" style="font-size:1.45rem;margin-top:2px;">Métis Trail · 52 km / 2 600 D+</div>
+          </div>
+          <div class="tabular" style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;line-height:0.9;color:var(--accent-forest);" id="goalDaysBig">J-305</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="blockProgressFill" style="width:0%;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-secondary);margin-top:7px;">
+          <span id="blockProgressLabel">Bloc démarrage · 0/28 séances</span>
+          <span class="tabular" id="blockProgressPct">0%</span>
+        </div>
+      </article>
+
+      <article class="card stagger-item" style="--i:4;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Contrôle physiologique</span>
+            <h2 class="card-title">Polarisation &amp; Intensité</h2>
+          </div>
+          <span class="pill-tag lime" id="dashMonotonyBadge">I = 1.54</span>
+        </div>
+        <p style="margin:0;font-size:0.83rem;color:var(--text-secondary);" id="dashFocusNote"></p>
+        <div class="zones-bars" id="dashZonesBars"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:0.76rem;color:var(--text-secondary);">
+          <span id="dashPolarText">Allure facile / endurance : 92%</span>
+          <button type="button" id="goLoadFromDashBtn" style="font-weight:700;color:var(--accent-slate);min-height:36px;padding:0 4px;">Voir Allures &amp; D+ →</button>
+        </div>
+      </article>
+
+      <article class="card stagger-item" style="--i:5;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Profil semaine</span>
+            <h2 class="card-title">Kilomètres &amp; Dénivelé</h2>
+          </div>
+          <span class="pill-tag tabular" id="dashTotalLoadTag">0,0 km · 0 m D+</span>
+        </div>
+        <div id="elevationChartWrap"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:0.72rem;color:var(--text-secondary);">
+          <span>Touchez un point pour ouvrir la séance</span>
+          <span class="tabular" id="chartActiveTip">SL : 8,0 km · 180 m D+</span>
+        </div>
+      </article>
+
+      <article class="card stagger-item" style="--i:6;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Semaine active</span>
+            <h2 class="card-title">Checklist rapide</h2>
+          </div>
+          <button type="button" class="btn-subtle" id="goProgramFromDashBtn" style="min-height:36px;padding:0 12px;font-size:0.75rem;">Tout ouvrir</button>
+        </div>
+        <div id="dashQuickList" class="stack" style="gap:7px;"></div>
+      </article>
+
+      <article class="card stagger-item" style="--i:7;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Horizon 43 semaines</span>
+            <h2 class="card-title">4 Macrocycles 2027</h2>
+          </div>
+          <span class="pill-tag slate">Glisser →</span>
+        </div>
+        <div class="macro-carousel" id="macroGrid"></div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         VUE 2 : SÉANCES (SALLE & TERRAIN)
+         ====================================================================== -->
+    <section class="view-section" id="view-program">
+      <div class="card stagger-item" style="--i:0;padding:14px;">
+        <span class="eyebrow" id="progWeekDates">Semaine 1 · 1 – 7 janv. 2027</span>
+        <h2 class="card-title" id="progWeekHeading" style="margin-bottom:10px;">Fondation Aérobie</h2>
+        <div class="filter-row" id="sessionFilters">
+          <button type="button" class="filter-chip active" data-filter="all">Toutes (7)</button>
+          <button type="button" class="filter-chip" data-filter="trail">Trail / Course</button>
+          <button type="button" class="filter-chip" data-filter="strength">Salle &amp; Renfo</button>
+          <button type="button" class="filter-chip" data-filter="recovery">Récup / OFF</button>
+        </div>
+      </div>
+
+      <div class="stack" id="sessionsList"></div>
+    </section>
+
+    <!-- ======================================================================
+         VUE 3 : CHARGE FOSTER, MONOTONIE, DOMS & CALIBRATION GPS
+         ====================================================================== -->
+    <section class="view-section" id="view-load">
+      <article class="card stagger-item" style="--i:0;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Volume hebdomadaire · Distance &amp; D+</span>
+            <h2 class="card-title">Kilomètres, D+ &amp; Monotonie</h2>
+          </div>
+          <span class="pill-tag lime" id="monotonyStatusPill">Zone saine</span>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span class="eyebrow">Distance</span>
+            <div class="kpi-big tabular" id="loadTotalKm">0,0 km</div>
+            <span style="font-size:0.68rem;color:var(--text-secondary);" id="loadPlanKm">Prévu : 0 km</span>
+          </div>
+          <div class="kpi-box">
+            <span class="eyebrow">Dénivelé</span>
+            <div class="kpi-big tabular" id="loadTotalElev">0 m</div>
+            <span style="font-size:0.68rem;color:var(--text-secondary);" id="loadPlanElev">Prévu : 0 m D+</span>
+          </div>
+          <div class="kpi-box">
+            <span class="eyebrow">Monotonie</span>
+            <div class="kpi-big tabular" id="fosterMonotonyVal">0.00</div>
+            <span style="font-size:0.68rem;color:var(--text-secondary);">Seuil 2.0</span>
+          </div>
+        </div>
+
+        <div class="monotony-bar" aria-label="Jauge indice de monotonie">
+          <div class="monotony-marker" id="monotonyMarker" style="left:48%;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-secondary);font-family:var(--font-mono);">
+          <span>0.0 Sain</span>
+          <span>2.0 Alerte</span>
+          <span>2.5 Danger</span>
+        </div>
+
+        <div style="margin-top:14px;" id="fosterChartWrap"></div>
+        <div style="display:flex;justify-content:center;gap:14px;margin-top:6px;font-size:0.7rem;color:var(--text-secondary);">
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:3px;background:var(--accent-lime);display:inline-block;"></span>Distance (km)</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:3px;background:var(--accent-ochre);display:inline-block;"></span>Dénivelé (m D+)</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:3px;background:var(--bg-surface-alt);border:1px solid var(--border-strong);display:inline-block;"></span>Prévu</span>
+        </div>
+      </article>
+
+      <article class="card stagger-item" style="--i:1;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Récupération musculaire post-SL</span>
+            <h2 class="card-title">Suivi des courbatures (DOMS)</h2>
+          </div>
+          <span class="pill-tag" id="domsStatusBadge">Non saisi</span>
+        </div>
+
+        <div class="stack" style="gap:10px;">
+          <div>
+            <span class="field-label">Quadriceps / Mollets à 24h (Dimanche)</span>
+            <div class="doms-scale" id="doms24Scale"></div>
+          </div>
+          <div>
+            <span class="field-label">Quadriceps / Mollets à 48h (Lundi)</span>
+            <div class="doms-scale" id="doms48Scale"></div>
+          </div>
+          <div id="domsFeedbackBox" style="padding:11px 12px;border-radius:12px;background:var(--bg-surface-alt);font-size:0.79rem;color:var(--text-secondary);">
+            Évaluez vos jambes de 1 (aucune douleur) à 7 (marche limitée).
+          </div>
+        </div>
+      </article>
+
+      <article class="card stagger-item" style="--i:2;" id="gpsCalibrationCard">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Allures dynamiques · Montre GPS</span>
+            <h2 class="card-title">Calibration Allures &amp; FC</h2>
+          </div>
+          <span class="pill-tag slate" id="calibModeBadge">Estimé</span>
+        </div>
+
+        <p style="margin:0 0 12px;font-size:0.8rem;color:var(--text-secondary);">
+          Avant réception de votre montre, les allures sont estimées sur votre base actuelle (10 km en 1h / VMA ~12,2 km/h). Dès que vous saisissez votre <strong>Demi-Cooper (6 min)</strong> et votre <strong>FC max</strong>, toutes les allures de vos séances se mettent à jour automatiquement.
+        </p>
+
+        <button type="button" class="btn-subtle" id="toggleGpsReadyBtn" style="width:100%;margin-bottom:12px;justify-content:flex-start;">
+          <span class="status-dot" id="calibBtnDot"></span>
+          <span id="calibBtnText">Activer mes données Montre GPS</span>
+        </button>
+
+        <div class="input-grid-3" style="margin-bottom:10px;">
+          <div class="field-group">
+            <label class="field-label" for="inputDemiCooper">6 min (m)</label>
+            <input type="number" inputmode="numeric" class="field-input tabular" id="inputDemiCooper" placeholder="1220">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inputFcMax">FC max</label>
+            <input type="number" inputmode="numeric" class="field-input tabular" id="inputFcMax" placeholder="196">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inputFcRepos">FC repos</label>
+            <input type="number" inputmode="numeric" class="field-input tabular" id="inputFcRepos" placeholder="54">
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="saveCalibrationBtn" style="width:100%;margin-bottom:12px;">
+          Mettre à jour toutes mes allures
+        </button>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span class="eyebrow">VMA</span>
+            <div class="kpi-big tabular" id="calcVma">12,2</div>
+            <span style="font-size:0.68rem;color:var(--text-secondary);">km/h</span>
+          </div>
+          <div class="kpi-box">
+            <span class="eyebrow">Allure VMA</span>
+            <div class="kpi-big tabular" id="calcVmaPace">4'55"</div>
+            <span style="font-size:0.68rem;color:var(--text-secondary);">min/km</span>
+          </div>
+          <div class="kpi-box">
+            <span class="eyebrow">FC Réserve</span>
+            <div class="kpi-big tabular" id="calcHrr">—</div>
+            <span style="font-size:0.68rem;color:var(--text-secondary);">bpm (HRR)</span>
+          </div>
+        </div>
+
+        <div class="zone-card-list" id="zonesCardList"></div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         VUE 4 : CARNET DE BORD, CHECK-LIST & SAUVEGARDE JSON
+         ====================================================================== -->
+    <section class="view-section" id="view-journal">
+      <article class="card stagger-item" style="--i:0;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Historique terrain &amp; salle</span>
+            <h2 class="card-title">Carnet de séances</h2>
+          </div>
+          <span class="pill-tag lime tabular" id="journalCountPill">0 entrée</span>
+        </div>
+        <div class="stack" id="journalEntriesList" style="gap:9px;"></div>
+      </article>
+
+      <article class="card stagger-item" style="--i:1;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Sorties longues · 974</span>
+            <h2 class="card-title">Check-list Matériel &amp; Sécurité</h2>
+          </div>
+          <span class="pill-tag tabular" id="checklistCountPill">0 / 8</span>
+        </div>
+        <div class="stack" id="gearChecklistGrid" style="gap:7px;"></div>
+      </article>
+
+      <article class="card stagger-item" style="--i:2;">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Stockage local iPhone</span>
+            <h2 class="card-title">Sauvegarde &amp; Données</h2>
+          </div>
+        </div>
+        <p style="margin:0 0 12px;font-size:0.8rem;color:var(--text-secondary);">
+          Toutes vos séances, allures et notes sont sauvegardées localement sur votre iPhone. Exportez un fichier JSON pour garder une copie de secours.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <button type="button" class="btn-subtle" id="journalExportBtn">Exporter JSON</button>
+          <button type="button" class="btn-subtle" id="journalImportBtn">Importer JSON</button>
+        </div>
+        <input type="file" id="importFileInput" accept="application/json,.json" class="sr-only">
+        <button type="button" class="btn-subtle" id="resetDataBtn" style="width:100%;color:var(--accent-danger);border-color:rgba(184,74,57,0.28);">
+          Réinitialiser tout le carnet
+        </button>
+      </article>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       LIVE ACTIVITY : MINUTEUR DE RÉCUPÉRATION (SALLE & CÔTES)
+       ======================================================================== -->
+  <aside class="live-timer" id="liveTimer" aria-label="Minuteur de récupération">
+    <button type="button" class="live-timer-pill" id="expandTimerBtn">
+      <svg class="timer-mini-ring" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(242,239,231,0.18)" stroke-width="3"></circle>
+        <circle id="timerMiniProgress" cx="18" cy="18" r="14" fill="none" stroke="var(--accent-lime)" stroke-width="3" stroke-linecap="round" stroke-dasharray="87.96" stroke-dashoffset="0"></circle>
+      </svg>
+      <div style="text-align:left;">
+        <div style="font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-on-hero-muted);" id="timerMiniMode">Récup</div>
+        <div class="tabular" style="font-size:0.96rem;font-weight:600;line-height:1.1;" id="timerMiniDisplay">01:30</div>
+      </div>
+    </button>
+
+    <div class="live-timer-expanded">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="preset-btn active" id="modeCountdownBtn" style="padding:0 12px;min-height:36px;">Minuteur</button>
+          <button type="button" class="preset-btn" id="modeStopwatchBtn" style="padding:0 12px;min-height:36px;">Chrono</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-icon-hero" id="timerMuteBtn" style="min-width:40px;min-height:40px;" aria-label="Couper ou activer le son">
+            <svg id="muteIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-icon-hero" id="collapseTimerBtn" style="min-width:40px;min-height:40px;" aria-label="Réduire le minuteur">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:center;position:relative;padding:2px 0;">
+        <svg width="132" height="132" viewBox="0 0 136 136" style="transform:rotate(-90deg);">
+          <circle cx="68" cy="68" r="58" fill="none" stroke="rgba(242,239,231,0.12)" stroke-width="7"></circle>
+          <circle id="timerBigProgress" cx="68" cy="68" r="58" fill="none" stroke="var(--accent-lime)" stroke-width="7" stroke-linecap="round" stroke-dasharray="364.42" stroke-dashoffset="0"></circle>
+        </svg>
+        <div style="position:absolute;text-align:center;">
+          <div class="tabular" id="timerBigDisplay" style="font-size:2rem;font-weight:600;letter-spacing:-0.02em;">01:30</div>
+          <div id="timerStateSub" style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-on-hero-muted);">Prêt</div>
+        </div>
+      </div>
+
+      <div class="timer-presets" id="timerPresetsRow">
+        <button type="button" class="preset-btn" data-sec="30">30s</button>
+        <button type="button" class="preset-btn" data-sec="45">45s</button>
+        <button type="button" class="preset-btn" data-sec="60">1m</button>
+        <button type="button" class="preset-btn active" data-sec="90">1m30</button>
+        <button type="button" class="preset-btn" data-sec="120">2m</button>
+        <button type="button" class="preset-btn" data-sec="180">3m</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+        <button type="button" class="btn-primary" id="timerStartPauseBtn" style="min-height:50px;font-size:0.95rem;">Démarrer</button>
+        <button type="button" class="btn-icon-hero" id="timerResetBtn" style="min-width:50px;min-height:50px;" aria-label="Réinitialiser">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       DOCK DE NAVIGATION BASSE IPHONE 13
+       ======================================================================== -->
+  <div class="bottom-nav-wrap">
+    <nav class="segmented-nav" id="mainNav" aria-label="Navigation principale">
+      <div class="nav-pill-slider" id="navSlider" aria-hidden="true"></div>
+      <button type="button" class="nav-btn active" data-tab="dashboard">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>
+        </svg>
+        <span>Accueil</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="program">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>Séances</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="load">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>Charge</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="journal">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Carnet</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modale de confirmation -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 class="display-title" id="modalTitle" style="font-size:1.45rem;">Réinitialiser le carnet ?</h3>
+      <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">
+        Cette action efface les séances cochées, les valeurs réelles, les DOMS et la calibration locale.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+        <button type="button" class="btn-subtle" id="cancelResetBtn">Annuler</button>
+        <button type="button" class="btn-primary" id="confirmResetBtn" style="background:var(--accent-danger);color:var(--text-on-hero);">Tout effacer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. DONNÉES SPORTIVES (TRAINING_DATA — SÉPARÉ DU MOTEUR UI)
+          Plan Métis Trail 2027 · 4 premières semaines à partir du 1er janv. 2027
+       ======================================================================== */
+    const TRAINING_DATA = {
+      athlete: {
+        location: "Sainte-Clotilde (Saint-Denis, 974)",
+        goalName: "Métis Trail 2027",
+        goalDate: "2027-10-17",
+        goalDistanceKm: 52,
+        goalElevM: 2600,
+        startDate: "2027-01-01",
+        polesAllowed: false,
+        estimatedVma: 12.2
+      },
+      feelingsScale: [
+        { val: 2, label: "Très facile" },
+        { val: 4, label: "Facile" },
+        { val: 6, label: "Modéré" },
+        { val: 8, label: "Soutenu" },
+        { val: 9, label: "Difficile" }
+      ],
+      zonesSpec: [
+        { id: "Z1", shortName: "Récup", name: "Allure récupération", pctMin: 50, pctMax: 70, vmaMin: 58, vmaMax: 65, color: "#4A7C7E", usage: "Échauffement, retour au calme, footing très lent, conversation fluide." },
+        { id: "Z2", shortName: "Endur.", name: "Allure endurance", pctMin: 70, pctMax: 80, vmaMin: 65, vmaMax: 74, color: "#173F2D", usage: "80 % du volume total. Allure de croisière confortable." },
+        { id: "Z3", shortName: "Tempo", name: "Allure tempo", pctMin: 80, pctMax: 85, vmaMin: 75, vmaMax: 82, color: "#9CB824", usage: "Allure soutenue contrôlée (proche allure 10 km), phrases courtes." },
+        { id: "Z4", shortName: "Seuil", name: "Allure seuil / côtes", pctMin: 85, pctMax: 92, vmaMin: 83, vmaMax: 90, color: "#D4843A", usage: "Côtes dynamiques et fractions rapides (proche allure 5 km)." },
+        { id: "Z5", shortName: "Max", name: "Allure VMA / max", pctMin: 92, pctMax: 100, vmaMin: 95, vmaMax: 105, color: "#B84A39", usage: "Efforts très courts (30s à 1 min) avec récupération complète." }
+      ],
+      macrocycles: [
+        { id: "M1", title: "Fondation Aérobie", period: "Janv. – Mars 2027", weeks: "S1 → S15", volume: "15 → 35 km · 200 → 700 m D+", current: true },
+        { id: "M2", title: "Bloc Trail Court (21 km)", period: "Avril – Juin 2027", weeks: "S16 → S27", volume: "35 → 45 km · 800 → 1 300 m D+", current: false },
+        { id: "M3", title: "Bloc Trail Long (35 km)", period: "Juil. – Août 2027", weeks: "S28 → S36", volume: "45 → 60 km · 1 400 → 2 000 m D+", current: false },
+        { id: "M4", title: "Spécifique Métis & Affûtage", period: "Sept. – 17 Oct. 2027", weeks: "S37 → S43", volume: "Pic 65 km / 2 200 m D+ → Tapering", current: false }
+      ],
+      gearChecklist: [
+        { id: "g1", text: "2 flasques 500 ml (eau + électrolytes / sodium)" },
+        { id: "g2", text: "Ravitaillement testé (compote ou pâte de fruit)" },
+        { id: "g3", text: "Gilet / sac de trail ajusté sans frottement" },
+        { id: "g4", text: "Casquette & crème solaire (chaleur 974)" },
+        { id: "g5", text: "iPhone chargé + trace GPX / secours" },
+        { id: "g6", text: "Couverture de survie & sifflet (sorties longues)" },
+        { id: "g7", text: "Zéro bâtons — posture marche active mains sur cuisses" },
+        { id: "g8", text: "Règle sécurité : zéro anti-inflammatoire (AINS)" }
+      ],
+      weeks: [
+        {
+          id: "S1",
+          number: 1,
+          label: "S1",
+          dates: "1 – 7 janv. 2027",
+          title: "Fondation Aérobie · Mise en route",
+          badge: "+10% vol.",
+          targetKm: 16.5,
+          targetElev: 220,
+          focusNote: "Prendre ses marques sur les sentiers de Saint-Denis en allure endurance confortable et poser les bases de force quadriceps en salle.",
+          zoneDistribution: [36, 56, 4, 4, 0],
+          sessions: [
+            {
+              id: "s1-d1", dayShort: "VEN", dateLabel: "01 JAN", title: "Mobilité & Ouverture de cycle",
+              category: "recovery", spot: "Domicile · Sainte-Clotilde",
+              durationMin: 20, distanceKm: 0, elevM: 0, targetPE: 2, zone: "Z1",
+              summary: "Déverrouillage articulaire hanches/chevilles pour démarrer le bloc 2027 frais.",
+              blocks: [
+                { id: "b1", phase: "Chevilles & Pieds", text: "10 min : mobilisations de cheville contre mur + équilibre unipodal 3 × 30s/pied.", timerSec: 30 },
+                { id: "b2", phase: "Hanches & Chaîne post.", text: "10 min : ouverture hanches (90/90), fentes basses statiques et automassage mollets.", timerSec: 45 }
+              ]
+            },
+            {
+              id: "s1-d2", dayShort: "SAM", dateLabel: "02 JAN", title: "Sortie Longue — Sentier du Colorado",
+              category: "trail", isLongRun: true, spot: "Colorado · Saint-Denis",
+              durationMin: 70, distanceKm: 8.0, elevM: 180, targetPE: 4, zone: "Z2",
+              summary: "Première sortie nature du bloc. Marche active dès que la pente raidit (mains sur les cuisses, sans bâtons).",
+              gutSpec: { phase: "Phase 1 · Mise en route", waterTarget: "500–650 ml/h", carbsTarget: "Eau + électrolytes (1 compote optionnelle)", interval: "Petites gorgées toutes les 15–20 min" },
+              blocks: [
+                { id: "b1", phase: "Échauffement", text: "15 min à allure récup {{Z1}} sur la partie roulante." },
+                { id: "b2", phase: "Corps de sortie", text: "45 min à allure endurance {{Z2}}. Montées en marche active mains sur cuisses, descentes courtes et relâchées." },
+                { id: "b3", phase: "Retour au calme", text: "10 min à allure récup {{Z1}} + hydratation immédiate." }
+              ]
+            },
+            {
+              id: "s1-d3", dayShort: "DIM", dateLabel: "03 JAN", title: "Repos Complet (OFF)",
+              category: "recovery", isOff: true, spot: "Récupération totale",
+              durationMin: 0, distanceKm: 0, elevM: 0, targetPE: 1, zone: "Z1",
+              summary: "Zéro sport. Sommeil prioritaire et assimilation de la sortie longue.",
+              blocks: [
+                { id: "b1", phase: "Assimilation", text: "Journée 100 % OFF. Notez vos courbatures (24h) dans l'onglet Charge." }
+              ]
+            },
+            {
+              id: "s1-d4", dayShort: "LUN", dateLabel: "04 JAN", title: "Renfo Bas du corps + Gainage",
+              category: "strength", spot: "Salle de sport · Cycle 1 Force",
+              durationMin: 45, distanceKm: 0, elevM: 0, targetPE: 6, zone: "Z2",
+              summary: "Développement de la force des quadriceps pour protéger les genoux en descente.",
+              blocks: [
+                { id: "b1", phase: "Échauffement", text: "5 min vélo très souple + mobilité hanches et chevilles." },
+                { id: "b2", phase: "Squat barre ou Presse", text: "4 × 6–8 reps (charge soutenue, 2 reps en réserve). Contrôle propre, récup 2 min.", timerSec: 120 },
+                { id: "b3", phase: "Fentes bulgares haltères", text: "3 × 8 reps/jambe — exercice roi pour grimper sans bâtons. Récup 1m30.", timerSec: 90 },
+                { id: "b4", phase: "SDT jambes tendues & Mollets", text: "SDT 3 × 10 reps + Mollets debout unilatéral 3 × 15/jambe.", timerSec: 90 },
+                { id: "b5", phase: "Gainage dynamique", text: "3 tours : 45s planche frontale + 30s/côté latérale + 10 bird-dogs lents.", timerSec: 45 }
+              ]
+            },
+            {
+              id: "s1-d5", dayShort: "MAR", dateLabel: "05 JAN", title: "Qualité — Éveil en côtes courtes",
+              category: "trail", spot: "Montée douce · Sainte-Clotilde",
+              durationMin: 35, distanceKm: 4.0, elevM: 40, targetPE: 6, zone: "Z4",
+              summary: "Introduction douce aux efforts courts en montée avec une foulée dynamique.",
+              blocks: [
+                { id: "b1", phase: "Échauffement", text: "15 min à allure récup {{Z1}} sur le plat + 3 accélérations progressives de 10s." },
+                { id: "b2", phase: "Bloc Côtes", text: "6 × 30s en côte modérée (6–8 %) à effort seuil {{Z4}}. Récup descente marchée (~1m15).", timerSec: 75 },
+                { id: "b3", phase: "Retour au calme", text: "10 min à allure récup {{Z1}}." }
+              ]
+            },
+            {
+              id: "s1-d6", dayShort: "MER", dateLabel: "06 JAN", title: "Haut du corps + Cardio léger",
+              category: "strength", spot: "Salle de sport",
+              durationMin: 50, distanceKm: 0, elevM: 0, targetPE: 4, zone: "Z1",
+              summary: "Maintien musculaire du haut du corps, posture sac de trail et récup active sans impact.",
+              blocks: [
+                { id: "b1", phase: "Tirage & Poussée", text: "Tractions (ou tirage vertical) 3 × 8–10 + Développé couché/incliné 3 × 8–10. Récup 1m30.", timerSec: 90 },
+                { id: "b2", phase: "Dos & Épaules", text: "Rowing haltère/poulie 3 × 10–12 + Développé épaules haltères 3 × 10.", timerSec: 90 },
+                { id: "b3", phase: "Anti-rotation", text: "Pallof Press à la poulie : 3 × 10 reps/côté.", timerSec: 60 },
+                { id: "b4", phase: "Cardio léger", text: "20 min elliptique ou marche rapide inclinée très souple (aisance respiratoire)." }
+              ]
+            },
+            {
+              id: "s1-d7", dayShort: "JEU", dateLabel: "07 JAN", title: "Endurance Fondamentale — Barachois",
+              category: "trail", spot: "Front de mer · Barachois",
+              durationMin: 35, distanceKm: 4.5, elevM: 0, targetPE: 3, zone: "Z2",
+              summary: "Footing plat relâché en conversation fluide pour accumuler du volume facile.",
+              blocks: [
+                { id: "b1", phase: "Footing endurance", text: "35 min à allure endurance {{Z2}}. Cadence légère, épaules basses." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "S2",
+          number: 2,
+          label: "S2",
+          dates: "8 – 14 janv. 2027",
+          title: "Fondation · Appuis & Sentier pavé",
+          badge: "+9.1% vol.",
+          targetKm: 18.0,
+          targetElev: 280,
+          focusNote: "Découverte des appuis techniques sur les pavés du Sentier des Anglais et léger allongement du bloc côtes.",
+          zoneDistribution: [34, 57, 4, 5, 0],
+          sessions: [
+            {
+              id: "s2-d1", dayShort: "VEN", dateLabel: "08 JAN", title: "Mobilité hanches & automassage",
+              category: "recovery", spot: "Domicile",
+              durationMin: 20, distanceKm: 0, elevM: 0, targetPE: 2, zone: "Z1",
+              summary: "Préparer les articulations avant la sortie pavée du samedi.",
+              blocks: [
+                { id: "b1", phase: "Routine mobilité", text: "12 min mobilité chevilles, fléchisseurs de hanche et ouverture thoracique." },
+                { id: "b2", phase: "Automassage", text: "8 min rouleau ou balle sous la voûte plantaire et les mollets." }
+              ]
+            },
+            {
+              id: "s2-d2", dayShort: "SAM", dateLabel: "09 JAN", title: "Sortie Longue — Sentier des Anglais",
+              category: "trail", isLongRun: true, spot: "La Possession / Saint-Denis",
+              durationMin: 80, distanceKm: 9.0, elevM: 230, targetPE: 4, zone: "Z2",
+              summary: "Travail d'attention visuelle sur les pavés volcaniques. Aucune crispation dans les descentes.",
+              gutSpec: { phase: "Phase 1 · Hydratation régulière", waterTarget: "500–700 ml/h", carbsTarget: "1 pâte de fruit ou compote à 45 min", interval: "Gorgée toutes les 15 min dès le départ" },
+              blocks: [
+                { id: "b1", phase: "Mise en jambes", text: "15 min à allure récup {{Z1}} pour caler la respiration." },
+                { id: "b2", phase: "Corps de sortie", text: "55 min à allure endurance {{Z2}} sur sentier pavé. Regard 3 m devant, pas courts en descente, marche dynamique mains sur cuisses." },
+                { id: "b3", phase: "Retour au calme", text: "10 min à allure récup {{Z1}}." }
+              ]
+            },
+            {
+              id: "s2-d3", dayShort: "DIM", dateLabel: "10 JAN", title: "Repos Complet (OFF)",
+              category: "recovery", isOff: true, spot: "Récupération totale",
+              durationMin: 0, distanceKm: 0, elevM: 0, targetPE: 1, zone: "Z1",
+              summary: "Coupure complète. Évaluez vos courbatures 24h.",
+              blocks: [{ id: "b1", phase: "Repos", text: "Aucune activité sportive. Hydratation et sommeil." }]
+            },
+            {
+              id: "s2-d4", dayShort: "LUN", dateLabel: "11 JAN", title: "Renfo Bas du corps + Gainage",
+              category: "strength", spot: "Salle de sport · Cycle 1 Force",
+              durationMin: 50, distanceKm: 0, elevM: 0, targetPE: 6, zone: "Z2",
+              summary: "Consolidation des charges de la S1 avec exécution stricte.",
+              blocks: [
+                { id: "b1", phase: "Échauffement", text: "5 min cardio léger + mobilité articulaire." },
+                { id: "b2", phase: "Squat barre / Presse", text: "4 × 8 reps (charge soutenue, 2 reps en réserve). Récup 2 min.", timerSec: 120 },
+                { id: "b3", phase: "Fentes bulgares", text: "3 × 9 reps/jambe (haltères). Récup 1m30.", timerSec: 90 },
+                { id: "b4", phase: "Chaîne post. & Mollets", text: "SDT jambes tendues 3 × 10 + Mollets unilatéral descente contrôlée 3 × 15/jambe.", timerSec: 90 },
+                { id: "b5", phase: "Gainage", text: "3 tours : 45s planche + 30s/côté latérale + 10 bird-dogs.", timerSec: 45 }
+              ]
+            },
+            {
+              id: "s2-d5", dayShort: "MAR", dateLabel: "12 JAN", title: "Qualité — Côtes progressives",
+              category: "trail", spot: "Montée Sainte-Clotilde / Moufia",
+              durationMin: 40, distanceKm: 4.5, elevM: 50, targetPE: 6, zone: "Z4",
+              summary: "Deux répétitions supplémentaires par rapport à S1 en gardant une foulée dynamique.",
+              blocks: [
+                { id: "b1", phase: "Échauffement", text: "15 min à allure récup {{Z1}}." },
+                { id: "b2", phase: "Bloc principal", text: "8 × 30s en côte à effort seuil {{Z4}}, poussée complète de la cheville. Récup descente marchée 1m15.", timerSec: 75 },
+                { id: "b3", phase: "Retour au calme", text: "10 min à allure récup {{Z1}}." }
+              ]
+            },
+            {
+              id: "s2-d6", dayShort: "MER", dateLabel: "13 JAN", title: "Haut du corps + Elliptique souple",
+              category: "strength", spot: "Salle de sport",
+              durationMin: 55, distanceKm: 0, elevM: 0, targetPE: 4, zone: "Z1",
+              summary: "Équilibre postural haut du corps et 25 min d'endurance douce sans choc.",
+              blocks: [
+                { id: "b1", phase: "Haut du corps", text: "Tractions 3 × 8–10 + Développé couché 3 × 8–10 + Rowing 3 × 10–12 + Épaules 3 × 10.", timerSec: 90 },
+                { id: "b2", phase: "Anti-rotation", text: "Pallof Press poulie 3 × 10/côté.", timerSec: 60 },
+                { id: "b3", phase: "Cardio léger", text: "25 min elliptique souple (aisance respiratoire complète)." }
+              ]
+            },
+            {
+              id: "s2-d7", dayShort: "JEU", dateLabel: "14 JAN", title: "Endurance + 4 lignes droites",
+              category: "trail", spot: "Front de mer · Barachois",
+              durationMin: 35, distanceKm: 4.5, elevM: 0, targetPE: 3, zone: "Z2",
+              summary: "Footing facile ponctué de 4 lignes droites relâchées pour l'économie de course.",
+              blocks: [
+                { id: "b1", phase: "Endurance fondamentale", text: "30 min à allure endurance {{Z2}} très fluide." },
+                { id: "b2", phase: "Lignes droites", text: "4 × 15s rapides et relâchées vers {{Z5}} (sans sprinter), récup 45s marchée.", timerSec: 45 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "S3",
+          number: 3,
+          label: "S3",
+          dates: "15 – 21 janv. 2027",
+          title: "Pic du 1er microcycle · 1h30 Trail",
+          badge: "+10.0% vol.",
+          targetKm: 19.8,
+          targetElev: 350,
+          focusNote: "Semaine la plus dense du bloc avant la décharge : première sortie de 1h30 sur le final mythique Colorado → Redoute.",
+          zoneDistribution: [30, 56, 11, 3, 0],
+          sessions: [
+            {
+              id: "s3-d1", dayShort: "VEN", dateLabel: "15 JAN", title: "Mobilité & Proprioception cheville",
+              category: "recovery", spot: "Domicile",
+              durationMin: 20, distanceKm: 0, elevM: 0, targetPE: 2, zone: "Z1",
+              summary: "Sécuriser les chevilles avant la descente vers La Redoute.",
+              blocks: [
+                { id: "b1", phase: "Stabilité", text: "3 × 40s équilibre unipodal yeux ouverts puis fermés (pied nu).", timerSec: 45 },
+                { id: "b2", phase: "Mobilité douce", text: "12 min hanches, ischios et mollets." }
+              ]
+            },
+            {
+              id: "s3-d2", dayShort: "SAM", dateLabel: "16 JAN", title: "Sortie Longue — Colorado / La Redoute",
+              category: "trail", isLongRun: true, spot: "Colorado → La Redoute",
+              durationMin: 90, distanceKm: 10.0, elevM: 290, targetPE: 5, zone: "Z2",
+              summary: "Premier vrai test 1h30 : gérer la descente sur le tracé final du Métis Trail en souplesse.",
+              gutSpec: { phase: "Phase 1 · Intro Gut Training", waterTarget: "550–750 ml/h", carbsTarget: "1 compote + 1 pâte de fruit (~25–30 g sur la sortie)", interval: "Prise à 40 min puis 70 min + eau toutes les 15 min" },
+              blocks: [
+                { id: "b1", phase: "Montée maîtrisée", text: "45 min à allure endurance {{Z2}} (marche active dès que la pente dépasse 10 %, mains sur cuisses)." },
+                { id: "b2", phase: "Descente technique", text: "35 min relâchées vers La Redoute : cadence élevée, petits pas, zéro talonnement." },
+                { id: "b3", phase: "Retour au calme", text: "10 min à plat à allure récup {{Z1}}." }
+              ]
+            },
+            {
+              id: "s3-d3", dayShort: "DIM", dateLabel: "17 JAN", title: "Repos Complet (OFF)",
+              category: "recovery", isOff: true, spot: "Récupération totale",
+              durationMin: 0, distanceKm: 0, elevM: 0, targetPE: 1, zone: "Z1",
+              summary: "Repos complet obligatoire après les 290 m D- de La Redoute.",
+              blocks: [{ id: "b1", phase: "Récupération", text: "Surveillez vos quadriceps (courbatures 24h) et hydratez-vous bien." }]
+            },
+            {
+              id: "s3-d4", dayShort: "LUN", dateLabel: "18 JAN", title: "Renfo Bas du corps + Gainage",
+              category: "strength", spot: "Salle de sport · Cycle 1 Force",
+              durationMin: 50, distanceKm: 0, elevM: 0, targetPE: 7, zone: "Z2",
+              summary: "Dernière séance lourde avant la semaine d'assimilation S4.",
+              blocks: [
+                { id: "b1", phase: "Échauffement", text: "5 min cardio léger + mobilité." },
+                { id: "b2", phase: "Squat barre / Presse", text: "4 × 8 reps (charge lourde maîtrisée, 1–2 reps en réserve). Récup 2 min.", timerSec: 120 },
+                { id: "b3", phase: "Fentes bulgares", text: "3 × 10 reps/jambe. Récup 1m30.", timerSec: 90 },
+                { id: "b4", phase: "Ischios & Mollets", text: "SDT jambes tendues 3 × 10 + Mollets debout 3 × 15/jambe.", timerSec: 90 },
+                { id: "b5", phase: "Gainage", text: "3 tours : 50s planche + 35s/côté + 10 bird-dogs.", timerSec: 45 }
+              ]
+            },
+            {
+              id: "s3-d5", dayShort: "MAR", dateLabel: "19 JAN", title: "Qualité — Blocs Allure Tempo",
+              category: "trail", spot: "Faux-plat vallonné · Saint-Denis",
+              durationMin: 40, distanceKm: 4.8, elevM: 60, targetPE: 6, zone: "Z3",
+              summary: "Premier travail d'allure soutenue contrôlée (phrases courtes, jamais en surrégime).",
+              blocks: [
+                { id: "b1", phase: "Échauffement", text: "15 min à allure récup {{Z1}}." },
+                { id: "b2", phase: "Blocs Tempo", text: "2 × 6 min à allure tempo {{Z3}} sur parcours légèrement vallonné. Récup 3 min trot léger {{Z1}}.", timerSec: 180 },
+                { id: "b3", phase: "Retour au calme", text: "10 min à allure récup {{Z1}}." }
+              ]
+            },
+            {
+              id: "s3-d6", dayShort: "MER", dateLabel: "20 JAN", title: "Haut du corps + Cardio souple",
+              category: "strength", spot: "Salle de sport",
+              durationMin: 55, distanceKm: 0, elevM: 0, targetPE: 4, zone: "Z1",
+              summary: "Séance haut du corps complète suivie de 25 min d'endurance douce.",
+              blocks: [
+                { id: "b1", phase: "Haut du corps", text: "Tractions 3 × 10 + Développé 3 × 10 + Rowing 3 × 12 + Épaules 3 × 10 + Pallof Press 3 × 10/côté.", timerSec: 90 },
+                { id: "b2", phase: "Cardio récup", text: "25 min elliptique ou tapis marche lente très facile." }
+              ]
+            },
+            {
+              id: "s3-d7", dayShort: "JEU", dateLabel: "21 JAN", title: "Endurance Fondamentale — Sentier facile",
+              category: "trail", spot: "Parc de la Trinité / Sentier roulant",
+              durationMin: 40, distanceKm: 5.0, elevM: 0, targetPE: 3, zone: "Z2",
+              summary: "Volume aérobie facile pour conclure la semaine de charge.",
+              blocks: [
+                { id: "b1", phase: "Endurance continue", text: "40 min à allure endurance {{Z2}} très relâché." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "S4",
+          number: 4,
+          label: "S4",
+          dates: "22 – 28 janv. 2027",
+          title: "Semaine de Décharge & Assimilation",
+          badge: "Décharge -32%",
+          targetKm: 13.5,
+          targetElev: 200,
+          focusNote: "Semaine clé pour absorber les 3 premières semaines, régénérer les tendons et réaliser le Demi-Cooper si votre montre GPS est arrivée.",
+          zoneDistribution: [45, 50, 3, 2, 0],
+          sessions: [
+            {
+              id: "s4-d1", dayShort: "VEN", dateLabel: "22 JAN", title: "Mobilité douce & Étirements actifs",
+              category: "recovery", spot: "Domicile",
+              durationMin: 20, distanceKm: 0, elevM: 0, targetPE: 2, zone: "Z1",
+              summary: "Relâchement musculaire complet avant la sortie plaisir.",
+              blocks: [{ id: "b1", phase: "Relâchement", text: "20 min respiration profonde, mobilité hanches/dos et étirements doux sans forcer." }]
+            },
+            {
+              id: "s4-d2", dayShort: "SAM", dateLabel: "23 JAN", title: "Sortie Trail Plaisir — Le Brûlé",
+              category: "trail", isLongRun: true, spot: "Le Brûlé · Fraîcheur des Hauts",
+              durationMin: 60, distanceKm: 6.5, elevM: 180, targetPE: 4, zone: "Z2",
+              summary: "Sortie plus courte au frais pour retrouver du jus et savourer le terrain.",
+              gutSpec: { phase: "Décharge · Hydratation simple", waterTarget: "500 ml/h", carbsTarget: "Eau + électrolytes (sortie ≤ 1h)", interval: "Toutes les 15–20 min" },
+              blocks: [
+                { id: "b1", phase: "Trail plaisir", text: "60 min à allure endurance {{Z2}}, zéro pression. Profiter de la fraîcheur forestière." }
+              ]
+            },
+            {
+              id: "s4-d3", dayShort: "DIM", dateLabel: "24 JAN", title: "Repos Complet (OFF)",
+              category: "recovery", isOff: true, spot: "Récupération totale",
+              durationMin: 0, distanceKm: 0, elevM: 0, targetPE: 1, zone: "Z1",
+              summary: "Repos complet.",
+              blocks: [{ id: "b1", phase: "OFF", text: "Récupération mentale et physique complète." }]
+            },
+            {
+              id: "s4-d4", dayShort: "LUN", dateLabel: "25 JAN", title: "Renfo Bas du corps allégé",
+              category: "strength", spot: "Salle de sport · Décharge",
+              durationMin: 35, distanceKm: 0, elevM: 0, targetPE: 5, zone: "Z1",
+              summary: "Volume réduit à 2 séries, charges modérées, zéro courbature recherchée.",
+              blocks: [
+                { id: "b1", phase: "Entretien tonique", text: "Squat/Presse 2 × 8 (charge modérée) + Fentes bulgares 2 × 8/jambe + Mollets 2 × 12/jambe.", timerSec: 90 },
+                { id: "b2", phase: "Gainage", text: "2 tours légers : 40s planche + 25s/côté.", timerSec: 45 }
+              ]
+            },
+            {
+              id: "s4-d5", dayShort: "MAR", dateLabel: "26 JAN", title: "Rappel d'allure (ou Test Demi-Cooper)",
+              category: "trail", spot: "Front de mer · Barachois",
+              durationMin: 30, distanceKm: 3.5, elevM: 20, targetPE: 5, zone: "Z3",
+              summary: "Si la montre GPS est reçue : profitez de la fraîcheur pour faire le Demi-Cooper (6 min) et calibrer vos allures. Sinon : 4 rappels légers.",
+              blocks: [
+                { id: "b1", phase: "Échauffement", text: "15 min à allure récup {{Z1}} sur le plat." },
+                { id: "b2", phase: "Option A (Sans GPS)", text: "4 × 30s dynamique à allure seuil {{Z4}} avec récup 1m30 en trot léger.", timerSec: 90 },
+                { id: "b3", phase: "Option B (Avec GPS)", text: "Test Demi-Cooper : 6 min à allure maximale régulière puis saisir distance & FC max dans l'onglet Charge." },
+                { id: "b4", phase: "Retour au calme", text: "8 min à allure récup {{Z1}}." }
+              ]
+            },
+            {
+              id: "s4-d6", dayShort: "MER", dateLabel: "27 JAN", title: "Haut du corps léger + Cardio souple",
+              category: "strength", spot: "Salle de sport",
+              durationMin: 40, distanceKm: 0, elevM: 0, targetPE: 3, zone: "Z1",
+              summary: "2 séries par exercice en souplesse + 20 min de cardio léger.",
+              blocks: [
+                { id: "b1", phase: "Haut du corps allégé", text: "2 séries × 10 reps (Tirage, Développé, Rowing, Pallof Press).", timerSec: 60 },
+                { id: "b2", phase: "Cardio léger", text: "20 min très facile (aisance respiratoire)." }
+              ]
+            },
+            {
+              id: "s4-d7", dayShort: "JEU", dateLabel: "28 JAN", title: "Footing relâché fin de bloc",
+              category: "trail", spot: "Barachois",
+              durationMin: 30, distanceKm: 3.5, elevM: 0, targetPE: 3, zone: "Z1",
+              summary: "Clôture du 1er bloc de 4 semaines avec des jambes légères.",
+              blocks: [
+                { id: "b1", phase: "Footing relâché", text: "30 min à allure récup {{Z1}}. Faites le bilan dans l'onglet Carnet." }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ========================================================================
+       2. ÉTAT LOCAL & PERSISTANCE LOCALSTORAGE
+       ======================================================================== */
+    const STORAGE_KEY = "trail_studio_metis2027_v1";
+
+    const DEFAULT_STATE = {
+      theme: null,
+      activeTab: "dashboard",
+      activeWeekId: "S1",
+      activeFilter: "all",
+      expandedSessionId: null,
+      sessions: {},
+      doms: {},
+      checklist: {},
+      gps: {
+        calibrated: false,
+        fcRepos: "",
+        demiCooperM: "",
+        fcMax: ""
+      }
+    };
+
+    let state = loadState();
+    let prevAnimNums = { km: 0, elev: 0, done: 0 };
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneObj(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneObj(DEFAULT_STATE),
+          ...parsed,
+          gps: { ...DEFAULT_STATE.gps, ...(parsed.gps || {}) }
+        };
+      } catch (e) {
+        return cloneObj(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore en navigation privée stricte
+      }
+    }
+
+    /* ========================================================================
+       3. CALCULS PHYSIOLOGIQUES (FOSTER, MONOTONIE, VMA, HRR, BPM & ALLURES)
+       ======================================================================== */
+    function getWeekById(weekId) {
+      return TRAINING_DATA.weeks.find(w => w.id === weekId) || TRAINING_DATA.weeks[0];
+    }
+
+    function getSessionState(sessionId) {
+      if (!state.sessions[sessionId]) {
+        state.sessions[sessionId] = {
+          done: false,
+          blocks: {},
+          actualKm: "",
+          actualElev: "",
+          actualDuration: "",
+          actualPE: "",
+          notes: "",
+          gut: { water: false, carbs: false, electro: false, noAins: false }
+        };
+      }
+      if (!state.sessions[sessionId].gut) {
+        state.sessions[sessionId].gut = { water: false, carbs: false, electro: false, noAins: false };
+      }
+      if (!state.sessions[sessionId].blocks) {
+        state.sessions[sessionId].blocks = {};
+      }
+      return state.sessions[sessionId];
+    }
+
+    function formatPace(secPerKm) {
+      const rounded = Math.round(secPerKm);
+      const m = Math.floor(rounded / 60);
+      const s = rounded % 60;
+      return `${m}'${String(s).padStart(2, "0")}"`;
+    }
+
+    function computeGpsMetrics() {
+      const fcR = parseFloat(state.gps.fcRepos);
+      const dist = parseFloat(state.gps.demiCooperM);
+      const fcM = parseFloat(state.gps.fcMax);
+      const validVma = !isNaN(dist) && dist >= 600;
+      const validFc = !isNaN(fcM) && fcM >= 140;
+      const validHrr = validFc && !isNaN(fcR) && fcR >= 30 && fcM > fcR;
+      const isCalibratedVma = state.gps.calibrated && validVma;
+      const activeVma = isCalibratedVma ? (dist / 100) : TRAINING_DATA.athlete.estimatedVma;
+      const hrr = validHrr ? Math.round(fcM - fcR) : null;
+      const vmaPace = formatPace(3600 / activeVma);
+
+      const zonesBpm = {};
+      if (state.gps.calibrated && validFc) {
+        TRAINING_DATA.zonesSpec.forEach(z => {
+          const minBpm = Math.round(fcM * (z.pctMin / 100));
+          const maxBpm = Math.round(fcM * (z.pctMax / 100));
+          zonesBpm[z.id] = `${minBpm}–${maxBpm} bpm`;
+        });
+      }
+
+      const zonesPace = {};
+      const prefix = isCalibratedVma ? "" : "~";
+      TRAINING_DATA.zonesSpec.forEach(z => {
+        const fastSpeed = activeVma * (z.vmaMax / 100);
+        const slowSpeed = activeVma * (z.vmaMin / 100);
+        const fastPace = formatPace(3600 / fastSpeed);
+        const slowPace = formatPace(3600 / slowSpeed);
+        zonesPace[z.id] = `${prefix}${fastPace}–${slowPace}/km`;
+      });
+
+      return {
+        vma: activeVma,
+        isCalibratedVma,
+        isCalibratedFc: state.gps.calibrated && validFc,
+        hrr,
+        vmaPace,
+        validVma,
+        validFc,
+        zonesBpm,
+        zonesPace
+      };
+    }
+
+    function getZoneIntensityLabel(zoneId, category) {
+      if (category === "strength") return "Salle · Force & Posture";
+      if (category === "recovery") return "Mobilité & Récup";
+      const gps = computeGpsMetrics();
+      const pace = gps.zonesPace[zoneId] || "";
+      if (gps.isCalibratedFc && gps.zonesBpm[zoneId]) {
+        return `${pace} · ${gps.zonesBpm[zoneId]}`;
+      }
+      return pace;
+    }
+
+    function resolvePaceTokens(text) {
+      const gps = computeGpsMetrics();
+      return String(text || "").replace(/\{\{(Z[1-5])\}\}/g, (_, zId) => {
+        const pace = gps.zonesPace[zId] || "";
+        const bpm = gps.isCalibratedFc && gps.zonesBpm[zId] ? ` · ${gps.zonesBpm[zId]}` : "";
+        return `<span class="pace-highlight">(${pace}${bpm})</span>`;
+      });
+    }
+
+    function getFeelingLabel(val) {
+      if (val === "" || val === null || val === undefined) return "";
+      const num = Number(val);
+      const exact = TRAINING_DATA.feelingsScale.find(f => f.val === num);
+      if (exact) return exact.label;
+      if (num <= 2) return "Très facile";
+      if (num <= 4) return "Facile";
+      if (num <= 6) return "Modéré";
+      if (num <= 8) return "Soutenu";
+      return "Difficile";
+    }
+
+    function computeWeekMetrics(week) {
+      let actualKm = 0;
+      let actualElev = 0;
+      let doneCount = 0;
+      const plannedLoads = [];
+      const effectiveLoads = [];
+      const plannedKmPerDay = [];
+      const actualKmPerDay = [];
+      const plannedElevPerDay = [];
+      const actualElevPerDay = [];
+
+      week.sessions.forEach(s => {
+        const st = getSessionState(s.id);
+        const pLoad = s.isOff ? 0 : Math.round(s.durationMin * s.targetPE);
+        plannedLoads.push(pLoad);
+        plannedKmPerDay.push(s.distanceKm || 0);
+        plannedElevPerDay.push(s.elevM || 0);
+
+        if (st.done) {
+          doneCount++;
+          const km = st.actualKm !== "" && !isNaN(parseFloat(st.actualKm)) ? parseFloat(st.actualKm) : s.distanceKm;
+          const el = st.actualElev !== "" && !isNaN(parseFloat(st.actualElev)) ? parseFloat(st.actualElev) : s.elevM;
+          const dur = st.actualDuration !== "" && !isNaN(parseFloat(st.actualDuration)) ? parseFloat(st.actualDuration) : s.durationMin;
+          const pe = st.actualPE !== "" && !isNaN(parseFloat(st.actualPE)) ? parseFloat(st.actualPE) : s.targetPE;
+          actualKm += km;
+          actualElev += el;
+          effectiveLoads.push(s.isOff ? 0 : Math.round(dur * pe));
+          actualKmPerDay.push(km);
+          actualElevPerDay.push(el);
+        } else {
+          effectiveLoads.push(0);
+          actualKmPerDay.push(0);
+          actualElevPerDay.push(0);
+        }
+      });
+
+      const plannedTotalUA = plannedLoads.reduce((a, b) => a + b, 0);
+      const actualTotalUA = effectiveLoads.reduce((a, b) => a + b, 0);
+      const series = doneCount >= 2 ? effectiveLoads : plannedLoads;
+      const mean = series.reduce((a, b) => a + b, 0) / 7;
+      const variance = series.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / 7;
+      const sd = Math.sqrt(variance);
+      const monotony = sd > 0 ? mean / sd : 0;
+
+      return {
+        actualKm: Math.round(actualKm * 10) / 10,
+        actualElev: Math.round(actualElev),
+        doneCount,
+        totalSessions: week.sessions.length,
+        plannedLoads,
+        effectiveLoads,
+        plannedKmPerDay,
+        actualKmPerDay,
+        plannedElevPerDay,
+        actualElevPerDay,
+        plannedTotalUA,
+        actualTotalUA,
+        meanUA: Math.round(mean),
+        sdUA: Math.round(sd),
+        monotony: Math.round(monotony * 100) / 100,
+        isLiveMonotony: doneCount >= 2
+      };
+    }
+
+    function computeOverallBlockProgress() {
+      let done = 0;
+      let total = 0;
+      TRAINING_DATA.weeks.forEach(w => {
+        w.sessions.forEach(s => {
+          total++;
+          if (getSessionState(s.id).done) done++;
+        });
+      });
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    /* ========================================================================
+       4. UTILITAIRES VISUELS
+       ======================================================================== */
+    function animateValue(el, from, to, duration, formatter) {
+      if (!el) return;
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced || from === to) {
+        el.textContent = formatter(to);
+        return;
+      }
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = formatter(from + (to - from) * eased);
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = formatter(to);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function fmtDecimal(v) {
+      return Number(v).toFixed(1).replace(".", ",");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatShortSec(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      if (m === 0) return `${s}s`;
+      return s === 0 ? `${m}m` : `${m}m${s}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._id);
+      showToast._id = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function updateNavSlider() {
+      const nav = document.getElementById("mainNav");
+      const slider = document.getElementById("navSlider");
+      const activeBtn = nav ? nav.querySelector(".nav-btn.active") : null;
+      if (!activeBtn || !slider) return;
+      slider.style.width = `${activeBtn.offsetWidth}px`;
+      slider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    }
+
+    /* ========================================================================
+       5. RENDU EN-TÊTE, SEMAINES & VUE ACCUEIL
+       ======================================================================== */
+    function renderWeekSwitcher() {
+      const wrap = document.getElementById("weekSwitcher");
+      wrap.innerHTML = TRAINING_DATA.weeks.map(w => `
+        <button type="button" class="week-btn ${w.id === state.activeWeekId ? "active" : ""}" data-week="${w.id}" role="tab" aria-selected="${w.id === state.activeWeekId}">
+          ${w.label}
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll(".week-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeWeekId = btn.dataset.week;
+          state.expandedSessionId = null;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderDashboard() {
+      const week = getWeekById(state.activeWeekId);
+      const m = computeWeekMetrics(week);
+      const gps = computeGpsMetrics();
+
+      const now = new Date();
+      const targetDate = new Date(TRAINING_DATA.athlete.goalDate + "T06:00:00");
+      const diffDays = Math.max(0, Math.ceil((targetDate - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById("headerCountdown").textContent = `J-${diffDays}`;
+      document.getElementById("goalDaysBig").textContent = `J-${diffDays}`;
+
+      const nextSession = week.sessions.find(s => !getSessionState(s.id).done) || week.sessions[0];
+      const nextSt = getSessionState(nextSession.id);
+      const nextCard = document.getElementById("nextSessionCard");
+      const nextTargetLabel = nextSession.category === "trail" ? "Allure cible" : "Intensité";
+      const nextIntensity = nextSession.isOff
+        ? "Repos"
+        : nextSession.category === "trail"
+          ? gps.zonesPace[nextSession.zone]
+          : nextSession.category === "strength"
+            ? "Force maîtrisée"
+            : "Mobilité douce";
+
+      nextCard.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="pill-tag on-hero">${nextSt.done ? "Semaine validée" : "Prochaine séance"}</span>
+          <span class="tabular" style="font-size:0.74rem;color:var(--text-on-hero-muted);">${nextSession.dayShort} ${nextSession.dateLabel}</span>
+        </div>
+        <h2 class="display-title" style="font-size:1.68rem;color:var(--text-on-hero);">${nextSession.title}</h2>
+        <div style="font-size:0.76rem;color:var(--text-on-hero-muted);margin-top:4px;">${nextSession.spot}</div>
+        <div class="next-session-meta">
+          <div>
+            <span class="mini-stat-label">Durée</span>
+            <span class="mini-stat-val tabular">${nextSession.durationMin ? nextSession.durationMin + " min" : "OFF"}</span>
+          </div>
+          <div>
+            <span class="mini-stat-label">Dist. / D+</span>
+            <span class="mini-stat-val tabular">${nextSession.distanceKm ? fmtDecimal(nextSession.distanceKm) + "k · " + nextSession.elevM + "m" : "Salle/Mob."}</span>
+          </div>
+          <div>
+            <span class="mini-stat-label">${nextTargetLabel}</span>
+            <span class="mini-stat-val tabular">${nextIntensity}</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+          <button type="button" class="btn-primary" id="openNextSessionBtn">Ouvrir la séance</button>
+          <button type="button" class="btn-icon-hero" id="quickTimerOpenBtn" aria-label="Ouvrir le minuteur">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/>
+            </svg>
+          </button>
+        </div>
+      `;
+
+      document.getElementById("openNextSessionBtn").addEventListener("click", () => {
+        state.expandedSessionId = nextSession.id;
+        state.activeFilter = "all";
+        switchTab("program");
+        setTimeout(() => {
+          const el = document.querySelector(`[data-session-id="${nextSession.id}"]`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 80);
+      });
+
+      document.getElementById("quickTimerOpenBtn").addEventListener("click", openTimerWidget);
+
+      document.getElementById("heroWeekDates").textContent = `Semaine ${week.number} · ${week.dates}`;
+      document.getElementById("heroWeekTitle").textContent = week.title;
+      document.getElementById("heroWeekBadge").textContent = week.badge;
+
+      const C = 2 * Math.PI * 39;
+      const kmPct = week.targetKm ? Math.min(100, Math.round((m.actualKm / week.targetKm) * 100)) : 0;
+      const elevPct = week.targetElev ? Math.min(100, Math.round((m.actualElev / week.targetElev) * 100)) : 0;
+      const sessPct = Math.round((m.doneCount / m.totalSessions) * 100);
+
+      setRing("ringKm", C, kmPct);
+      setRing("ringElev", C, elevPct);
+      setRing("ringSessions", C, sessPct);
+
+      document.getElementById("ringKmPct").textContent = `${kmPct}%`;
+      document.getElementById("ringElevPct").textContent = `${elevPct}%`;
+      document.getElementById("ringSessionsPct").textContent = `${sessPct}%`;
+
+      animateValue(document.getElementById("ringKmVal"), prevAnimNums.km, m.actualKm, 460, v => `${fmtDecimal(v)} km`);
+      animateValue(document.getElementById("ringElevVal"), prevAnimNums.elev, m.actualElev, 460, v => `${Math.round(v)} m`);
+      animateValue(document.getElementById("ringSessionsVal"), prevAnimNums.done, m.doneCount, 360, v => `${Math.round(v)} / ${m.totalSessions}`);
+      prevAnimNums = { km: m.actualKm, elev: m.actualElev, done: m.doneCount };
+
+      document.getElementById("ringKmTarget").textContent = `sur ${fmtDecimal(week.targetKm)} km`;
+      document.getElementById("ringElevTarget").textContent = `sur ${week.targetElev} m`;
+
+      // Statut Montre GPS
+      const dot = document.getElementById("gpsStatusDot");
+      const title = document.getElementById("gpsStatusTitle");
+      const sub = document.getElementById("gpsStatusSub");
+      if (gps.isCalibratedVma || gps.isCalibratedFc) {
+        dot.classList.add("ready");
+        title.textContent = "Allures calibrées (Montre GPS)";
+        const details = [];
+        if (gps.isCalibratedVma) details.push(`VMA ${fmtDecimal(gps.vma)} km/h · Endur. ${gps.zonesPace.Z2}`);
+        if (gps.isCalibratedFc) details.push(`FC max ${state.gps.fcMax} bpm`);
+        sub.textContent = details.join(" · ");
+      } else {
+        dot.classList.remove("ready");
+        title.textContent = "Allures estimées (VMA ~12,2 km/h)";
+        sub.textContent = `Endur. ${gps.zonesPace.Z2} · Calibrer dès réception GPS`;
+      }
+
+      const prog = computeOverallBlockProgress();
+      document.getElementById("blockProgressFill").style.width = `${prog.pct}%`;
+      document.getElementById("blockProgressLabel").textContent = `Bloc S1–S4 · ${prog.done}/${prog.total} séances`;
+      document.getElementById("blockProgressPct").textContent = `${prog.pct}%`;
+
+      const monoBadge = document.getElementById("dashMonotonyBadge");
+      monoBadge.textContent = `I = ${m.monotony.toFixed(2)}`;
+      monoBadge.className = "pill-tag " + (m.monotony > 2.0 ? "ochre" : "lime");
+      document.getElementById("dashFocusNote").textContent = week.focusNote;
+
+      const basePct = week.zoneDistribution[0] + week.zoneDistribution[1];
+      document.getElementById("dashPolarText").textContent = `Allures faciles (${gps.zonesPace.Z2}) : ${basePct}%`;
+      document.getElementById("dashTotalLoadTag").textContent = `${fmtDecimal(week.targetKm)} km · ${week.targetElev} m D+`;
+      const longRun = week.sessions.find(s => s.isLongRun);
+      if (longRun) {
+        document.getElementById("chartActiveTip").textContent = `SL : ${fmtDecimal(longRun.distanceKm)} km · ${longRun.elevM} m D+`;
+      }
+
+      document.getElementById("dashZonesBars").innerHTML = TRAINING_DATA.zonesSpec.map((z, idx) => {
+        const pct = week.zoneDistribution[idx] || 0;
+        return `
+          <div class="zone-col">
+            <div class="zone-bar-track">
+              <div class="zone-bar-fill" style="height:${Math.max(10, pct)}%;background:${z.color};"></div>
+            </div>
+            <div class="zone-label">
+              <span>${z.shortName}</span>
+              <span class="tabular">${pct}%</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderElevationChart(week, m);
+
+      const quickList = document.getElementById("dashQuickList");
+      quickList.innerHTML = week.sessions.map(s => {
+        const st = getSessionState(s.id);
+        return `
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:13px;background:var(--bg-surface-alt);">
+            <button type="button" class="mini-check ${st.done ? "checked" : ""}" data-quick-toggle="${s.id}" aria-label="Valider ${s.title}">
+              ${st.done ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ""}
+            </button>
+            <button type="button" data-quick-open="${s.id}" style="flex:1;min-width:0;text-align:left;min-height:32px;">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                <span style="font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.dayShort} · ${s.title}</span>
+                <span class="tabular" style="font-size:0.73rem;color:var(--text-secondary);flex-shrink:0;">${s.distanceKm ? fmtDecimal(s.distanceKm) + "k" : s.durationMin ? s.durationMin + "'" : "OFF"}</span>
+              </div>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      quickList.querySelectorAll("[data-quick-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => toggleSessionDone(btn.dataset.quickToggle));
+      });
+      quickList.querySelectorAll("[data-quick-open]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.expandedSessionId = btn.dataset.quickOpen;
+          state.activeFilter = "all";
+          switchTab("program");
+        });
+      });
+
+      document.getElementById("macroGrid").innerHTML = TRAINING_DATA.macrocycles.map(mc => `
+        <div class="macro-step ${mc.current ? "current" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="eyebrow">${mc.id} · ${mc.weeks}</span>
+            ${mc.current ? `<span class="pill-tag lime" style="padding:2px 8px;font-size:0.62rem;">Actuel</span>` : ""}
+          </div>
+          <div class="display-title" style="font-size:1.18rem;margin-top:2px;">${mc.title}</div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);">${mc.period}</div>
+          <div class="tabular" style="font-size:0.72rem;font-weight:600;margin-top:4px;">${mc.volume}</div>
+        </div>
+      `).join("");
+    }
+
+    function setRing(id, circumference, pct) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.strokeDasharray = `${circumference}`;
+      const offset = circumference - (pct / 100) * circumference;
+      requestAnimationFrame(() => {
+        el.style.strokeDashoffset = `${offset}`;
+      });
+    }
+
+    function renderElevationChart(week, metrics) {
+      const W = 360, H = 142, padX = 22, padY = 22, bottomY = H - 24;
+      const kmSeries = week.sessions.map((s, i) => getSessionState(s.id).done ? metrics.actualKmPerDay[i] : metrics.plannedKmPerDay[i]);
+      const elevSeries = week.sessions.map((s, i) => getSessionState(s.id).done ? metrics.actualElevPerDay[i] : metrics.plannedElevPerDay[i]);
+      const maxKm = Math.max(...kmSeries, 10);
+      const maxElev = Math.max(...elevSeries, 200);
+      const stepX = (W - padX * 2) / 6;
+
+      const kmPts = week.sessions.map((s, i) => {
+        const x = padX + i * stepX;
+        const val = kmSeries[i];
+        const y = bottomY - (val / maxKm) * (bottomY - padY);
+        return { x, y, s, val, elev: elevSeries[i] };
+      });
+
+      const elevPts = week.sessions.map((s, i) => {
+        const x = padX + i * stepX;
+        const y = bottomY - (elevSeries[i] / maxElev) * (bottomY - padY - 10);
+        return { x, y };
+      });
+
+      const linePath = kmPts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      const elevArea = `M ${elevPts[0].x} ${bottomY} ` +
+        elevPts.map(p => `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ") +
+        ` L ${elevPts[elevPts.length - 1].x} ${bottomY} Z`;
+
+      const wrap = document.getElementById("elevationChartWrap");
+      wrap.innerHTML = `
+        <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe kilomètres et dénivelé">
+          <defs>
+            <linearGradient id="elevFillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--accent-ochre)" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="var(--accent-ochre)" stop-opacity="0.03"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${bottomY}" x2="${W - padX}" y2="${bottomY}" stroke="var(--border-subtle)" stroke-width="1"/>
+          <path d="${elevArea}" fill="url(#elevFillGrad)"/>
+          <path d="${linePath}" fill="none" stroke="var(--accent-forest)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${kmPts.map(p => {
+            const done = getSessionState(p.s.id).done;
+            return `
+              <g data-chart-session="${p.s.id}" style="cursor:pointer;">
+                <circle cx="${p.x}" cy="${p.y}" r="16" fill="transparent"/>
+                <circle cx="${p.x}" cy="${p.y}" r="${done ? 6 : 4.8}" fill="${done ? "var(--accent-lime)" : "var(--bg-surface)"}" stroke="var(--accent-forest)" stroke-width="2.2"/>
+                ${p.val > 0 ? `<text x="${p.x}" y="${p.y - 9}" text-anchor="middle" font-size="9" font-family="var(--font-mono)" fill="var(--text-secondary)">${fmtDecimal(p.val)}k</text>` : ""}
+                <text x="${p.x}" y="${H - 6}" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text-secondary)">${p.s.dayShort}</text>
+              </g>
+            `;
+          }).join("")}
+        </svg>
+      `;
+
+      wrap.querySelectorAll("[data-chart-session]").forEach(node => {
+        node.addEventListener("click", () => {
+          state.expandedSessionId = node.dataset.chartSession;
+          state.activeFilter = "all";
+          switchTab("program");
+        });
+      });
+    }
+
+    /* ========================================================================
+       6. RENDU VUE 2 : SÉANCES
+       ======================================================================== */
+    function renderProgram() {
+      const week = getWeekById(state.activeWeekId);
+      document.getElementById("progWeekDates").textContent = `Semaine ${week.number} · ${week.dates}`;
+      document.getElementById("progWeekHeading").textContent = week.title;
+
+      document.querySelectorAll("#sessionFilters .filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.activeFilter);
+      });
+
+      const filtered = week.sessions.filter(s => state.activeFilter === "all" || s.category === state.activeFilter);
+      const list = document.getElementById("sessionsList");
+
+      list.innerHTML = filtered.map((s, idx) => {
+        const st = getSessionState(s.id);
+        const expanded = state.expandedSessionId === s.id;
+        const catLabel = s.isLongRun ? "Sortie Longue" : s.category === "trail" ? "Trail / Course" : s.category === "strength" ? "Salle" : s.isOff ? "OFF" : "Mobilité";
+        const catClass = s.isLongRun ? "ochre" : s.category === "strength" ? "slate" : s.isOff ? "" : "lime";
+        const intensityText = s.isOff ? "Repos complet" : getZoneIntensityLabel(s.zone, s.category);
+
+        const actualDur = st.actualDuration !== "" ? Number(st.actualDuration) : s.durationMin;
+        const actualKmVal = st.actualKm !== "" ? Number(st.actualKm) : s.distanceKm;
+        const actualElevVal = st.actualElev !== "" ? Number(st.actualElev) : s.elevM;
+        const logSummary = s.isOff
+          ? "Repos OFF"
+          : (actualKmVal > 0 || actualElevVal > 0)
+            ? `${fmtDecimal(actualKmVal)} km · ${Math.round(actualElevVal)} m D+`
+            : `${actualDur} min`;
+
+        return `
+          <article class="session-card stagger-item ${st.done ? "is-done" : ""} ${expanded ? "expanded" : ""}" style="--i:${idx};" data-session-id="${s.id}">
+            <div class="session-header" data-toggle-expand="${s.id}">
+              <button type="button" class="check-circle ${st.done ? "checked" : ""}" data-toggle-done="${s.id}" aria-label="Valider ${s.title}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </button>
+
+              <div class="session-summary">
+                <div class="session-topline">
+                  <span class="day-badge">${s.dayShort} ${s.dateLabel}</span>
+                  <span class="pill-tag ${catClass}" style="padding:2px 8px;font-size:0.64rem;">${catLabel}</span>
+                </div>
+                <h3 class="session-name">${s.title}</h3>
+                <div class="session-metrics-inline">
+                  <span>${s.durationMin ? s.durationMin + " min" : "OFF"}</span>
+                  ${s.distanceKm ? `<span style="color:var(--text-primary);font-weight:600;">${fmtDecimal(s.distanceKm)} km</span>` : ""}
+                  ${s.elevM ? `<span style="color:var(--accent-ochre);font-weight:600;">${s.elevM} m D+</span>` : ""}
+                  <span>${intensityText}</span>
+                </div>
+              </div>
+
+              <div class="chevron-wrap" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="session-drawer">
+              <div class="session-drawer-inner">
+                <div class="session-body">
+                  <div>
+                    <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:8px;">${s.spot}</div>
+                    <p style="margin:5px 0 0;font-size:0.84rem;color:var(--text-secondary);">${s.summary}</p>
+                    <div class="block-list">
+                      ${s.blocks.map(b => {
+                        const bDone = !!st.blocks[b.id];
+                        return `
+                          <div class="block-item ${bDone ? "done" : ""}">
+                            <button type="button" class="mini-check ${bDone ? "checked" : ""}" data-block-toggle="${s.id}::${b.id}" aria-label="Cocher ${b.phase}">
+                              ${bDone ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ""}
+                            </button>
+                            <div class="block-content">
+                              <div class="block-phase">${b.phase}</div>
+                              <div class="block-text">${resolvePaceTokens(b.text)}</div>
+                            </div>
+                            ${b.timerSec ? `
+                              <button type="button" class="block-timer-btn" data-launch-timer="${b.timerSec}">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
+                                ${formatShortSec(b.timerSec)}
+                              </button>
+                            ` : ""}
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+
+                  ${s.isLongRun && s.gutSpec ? `
+                    <div class="gut-box">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <span class="eyebrow" style="color:var(--accent-slate);">Hydratation &amp; Gut Training</span>
+                        <span class="tabular" style="font-size:0.72rem;font-weight:700;">${s.gutSpec.waterTarget}</span>
+                      </div>
+                      <div style="font-size:0.79rem;color:var(--text-secondary);">
+                        <strong>${s.gutSpec.phase} :</strong> ${s.gutSpec.carbsTarget}. ${s.gutSpec.interval}.
+                      </div>
+                      <div class="gut-grid">
+                        <button type="button" class="gut-pill ${st.gut.water ? "active" : ""}" data-gut="${s.id}::water">
+                          <span>Eau 500–750 ml/h</span>
+                          <span class="tabular">${st.gut.water ? "OK" : "—"}</span>
+                        </button>
+                        <button type="button" class="gut-pill ${st.gut.electro ? "active" : ""}" data-gut="${s.id}::electro">
+                          <span>Électrolytes</span>
+                          <span class="tabular">${st.gut.electro ? "OK" : "—"}</span>
+                        </button>
+                        <button type="button" class="gut-pill ${st.gut.carbs ? "active" : ""}" data-gut="${s.id}::carbs">
+                          <span>Glucides testés</span>
+                          <span class="tabular">${st.gut.carbs ? "OK" : "—"}</span>
+                        </button>
+                        <button type="button" class="gut-pill ${st.gut.noAins ? "active" : ""}" data-gut="${s.id}::noAins">
+                          <span>Zéro AINS</span>
+                          <span class="tabular">${st.gut.noAins ? "OK" : "—"}</span>
+                        </button>
+                      </div>
+                      <div style="font-size:0.73rem;color:var(--text-secondary);">
+                        Règle sécurité : jamais d'anti-inflammatoire (ibuprofène) avant, pendant ou après une sortie longue.
+                      </div>
+                    </div>
+                  ` : ""}
+
+                  <div class="log-panel">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span class="eyebrow">Carnet réalisé</span>
+                      <span class="tabular" style="font-size:0.76rem;font-weight:600;color:var(--text-secondary);">${logSummary}</span>
+                    </div>
+
+                    ${!s.isOff ? `
+                      <div class="input-grid-3">
+                        <div class="field-group">
+                          <label class="field-label">Durée (m)</label>
+                          <input type="number" inputmode="numeric" class="field-input tabular" data-log-field="${s.id}::actualDuration" value="${st.actualDuration}" placeholder="${s.durationMin}">
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label">Dist. (km)</label>
+                          <input type="number" inputmode="decimal" step="0.1" class="field-input tabular" data-log-field="${s.id}::actualKm" value="${st.actualKm}" placeholder="${s.distanceKm}">
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label">D+ (m)</label>
+                          <input type="number" inputmode="numeric" step="10" class="field-input tabular" data-log-field="${s.id}::actualElev" value="${st.actualElev}" placeholder="${s.elevM}">
+                        </div>
+                      </div>
+
+                      <div class="field-group">
+                        <span class="field-label">Sensations de la séance</span>
+                        <div class="rpe-scale">
+                          ${TRAINING_DATA.feelingsScale.map(f => {
+                            const selected = st.actualPE !== "" && Number(st.actualPE) === f.val;
+                            return `<button type="button" class="rpe-btn ${selected ? "selected" : ""} ${f.val >= 8 ? "high" : ""}" data-rpe="${s.id}::${f.val}">${f.label}</button>`;
+                          }).join("")}
+                        </div>
+                      </div>
+                    ` : ""}
+
+                    <div class="field-group">
+                      <label class="field-label">Notes terrain / salle</label>
+                      <textarea class="field-textarea" data-log-field="${s.id}::notes" placeholder="Sensations, chaleur, appuis...">${escapeHtml(st.notes)}</textarea>
+                    </div>
+
+                    <button type="button" class="btn-primary" data-validate-from-drawer="${s.id}" style="width:100%;">
+                      ${st.done ? "Séance validée" : "Valider cette séance"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      bindProgramEvents();
+    }
+
+    function bindProgramEvents() {
+      const list = document.getElementById("sessionsList");
+
+      list.querySelectorAll("[data-toggle-expand]").forEach(header => {
+        header.addEventListener("click", e => {
+          if (e.target.closest("[data-toggle-done]")) return;
+          const id = header.dataset.toggleExpand;
+          state.expandedSessionId = state.expandedSessionId === id ? null : id;
+          saveState();
+          renderProgram();
+        });
+      });
+
+      list.querySelectorAll("[data-toggle-done]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          toggleSessionDone(btn.dataset.toggleDone);
+        });
+      });
+
+      list.querySelectorAll("[data-validate-from-drawer]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.validateFromDrawer;
+          const st = getSessionState(id);
+          if (!st.done) {
+            toggleSessionDone(id);
+          } else {
+            saveState();
+            showToast("Modifications enregistrées.");
+          }
+        });
+      });
+
+      list.querySelectorAll("[data-block-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [sid, bid] = btn.dataset.blockToggle.split("::");
+          const st = getSessionState(sid);
+          st.blocks[bid] = !st.blocks[bid];
+          saveState();
+          renderProgram();
+        });
+      });
+
+      list.querySelectorAll("[data-gut]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [sid, key] = btn.dataset.gut.split("::");
+          const st = getSessionState(sid);
+          st.gut[key] = !st.gut[key];
+          saveState();
+          renderProgram();
+        });
+      });
+
+      list.querySelectorAll("[data-rpe]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [sid, val] = btn.dataset.rpe.split("::");
+          const st = getSessionState(sid);
+          st.actualPE = Number(val);
+          saveState();
+          renderProgram();
+          renderDashboard();
+          renderLoadView();
+        });
+      });
+
+      list.querySelectorAll("[data-log-field]").forEach(input => {
+        input.addEventListener("change", () => {
+          const [sid, field] = input.dataset.logField.split("::");
+          const st = getSessionState(sid);
+          st[field] = input.value;
+          saveState();
+          renderDashboard();
+          renderLoadView();
+          renderJournal();
+        });
+      });
+
+      list.querySelectorAll("[data-launch-timer]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          startPresetTimer(Number(btn.dataset.launchTimer));
+        });
+      });
+    }
+
+    function toggleSessionDone(sessionId) {
+      const st = getSessionState(sessionId);
+      st.done = !st.done;
+      saveState();
+      renderAll();
+      showToast(st.done ? "Séance validée · km & D+ à jour." : "Séance repassée à faire.");
+    }
+
+    /* ========================================================================
+       7. RENDU VUE 3 : VOLUME KM, DÉNIVELÉ, MONOTONIE, DOMS & GPS (FC + ALLURE)
+       ======================================================================== */
+    function renderLoadView() {
+      const week = getWeekById(state.activeWeekId);
+      const m = computeWeekMetrics(week);
+
+      document.getElementById("loadTotalKm").textContent = `${fmtDecimal(m.actualKm)} km`;
+      document.getElementById("loadPlanKm").textContent = `Prévu : ${fmtDecimal(week.targetKm)} km`;
+      document.getElementById("loadTotalElev").textContent = `${m.actualElev} m`;
+      document.getElementById("loadPlanElev").textContent = `Prévu : ${week.targetElev} m D+`;
+      document.getElementById("fosterMonotonyVal").textContent = m.monotony.toFixed(2);
+
+      const pctPos = Math.min(97, Math.max(4, (m.monotony / 3.0) * 100));
+      document.getElementById("monotonyMarker").style.left = `${pctPos}%`;
+
+      const pill = document.getElementById("monotonyStatusPill");
+      if (m.monotony > 2.5) {
+        pill.textContent = "Danger (> 2.5)";
+        pill.className = "pill-tag ochre";
+      } else if (m.monotony > 2.0) {
+        pill.textContent = "Alerte (> 2.0)";
+        pill.className = "pill-tag ochre";
+      } else {
+        pill.textContent = "Zone saine";
+        pill.className = "pill-tag lime";
+      }
+
+      renderFosterBarChart(week, m);
+
+      if (!state.doms[week.id]) state.doms[week.id] = { h24: null, h48: null };
+      const d = state.doms[week.id];
+
+      renderDomsScale("doms24Scale", d.h24, val => {
+        state.doms[week.id].h24 = val;
+        saveState();
+        renderLoadView();
+      });
+      renderDomsScale("doms48Scale", d.h48, val => {
+        state.doms[week.id].h48 = val;
+        saveState();
+        renderLoadView();
+      });
+
+      const domsBadge = document.getElementById("domsStatusBadge");
+      const domsBox = document.getElementById("domsFeedbackBox");
+      const maxDoms = Math.max(d.h24 || 0, d.h48 || 0);
+
+      if ((d.h48 || 0) >= 5) {
+        domsBadge.textContent = `Alerte 48h (${d.h48}/7)`;
+        domsBadge.className = "pill-tag ochre";
+        domsBox.innerHTML = `<strong>Courbatures ≥ 5/7 à 48h :</strong> remplacez la séance de qualité du mardi par 40 min en allure récup ${resolvePaceTokens("{{Z1}}")} ou repos actif.`;
+      } else if (maxDoms === 0) {
+        domsBadge.textContent = "Non saisi";
+        domsBadge.className = "pill-tag";
+        domsBox.textContent = "Évaluez vos quadriceps/mollets (1 = aucune douleur, 7 = marche limitée) 24h et 48h après la sortie longue.";
+      } else {
+        domsBadge.textContent = `OK (${d.h24 || "—"} · ${d.h48 || "—"})`;
+        domsBadge.className = "pill-tag lime";
+        domsBox.textContent = "Récupération normale. Vous pouvez enchaîner la séance de qualité du mardi comme prévu.";
+      }
+
+      // Calibration GPS
+      document.getElementById("inputFcRepos").value = state.gps.fcRepos;
+      document.getElementById("inputDemiCooper").value = state.gps.demiCooperM;
+      document.getElementById("inputFcMax").value = state.gps.fcMax;
+
+      const gps = computeGpsMetrics();
+      document.getElementById("calibBtnDot").classList.toggle("ready", !!state.gps.calibrated);
+      document.getElementById("calibBtnText").textContent = state.gps.calibrated ? "Données Montre GPS actives (revenir aux estimations)" : "Activer mes données Montre GPS";
+
+      const modeBadge = document.getElementById("calibModeBadge");
+      if (modeBadge) {
+        modeBadge.textContent = gps.isCalibratedVma ? "Calibré GPS" : "Estimé";
+        modeBadge.className = "pill-tag " + (gps.isCalibratedVma ? "lime" : "slate");
+      }
+
+      document.getElementById("calcVma").textContent = fmtDecimal(gps.vma);
+      document.getElementById("calcHrr").textContent = gps.hrr ? String(gps.hrr) : "—";
+      document.getElementById("calcVmaPace").textContent = gps.vmaPace;
+
+      document.getElementById("zonesCardList").innerHTML = TRAINING_DATA.zonesSpec.map(z => `
+        <div class="zone-row-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:0.84rem;font-weight:700;"><span class="zone-dot" style="background:${z.color};"></span>${z.name}</span>
+            <span class="pill-tag ${gps.isCalibratedVma ? "lime" : ""}" style="padding:2px 8px;font-size:0.64rem;">${z.vmaMin}–${z.vmaMax}% VMA</span>
+          </div>
+          <div class="zone-targets-grid">
+            <div class="zone-target-chip ${gps.isCalibratedVma ? "is-live" : ""}">
+              <span class="zone-target-label">Allure cible (plat)</span>
+              <span class="zone-target-val">${gps.zonesPace[z.id]}</span>
+            </div>
+            <div class="zone-target-chip ${gps.isCalibratedFc ? "is-live" : ""}">
+              <span class="zone-target-label">Cible FC (${z.pctMin}–${z.pctMax}%)</span>
+              <span class="zone-target-val">${gps.isCalibratedFc ? gps.zonesBpm[z.id] : "En attente FC max"}</span>
+            </div>
+          </div>
+          <div style="font-size:0.73rem;color:var(--text-secondary);">${z.usage}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderDomsScale(containerId, currentVal, onSelect) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => {
+        const cls = currentVal === n ? (n >= 6 ? "selected alert" : n >= 5 ? "selected warn" : "selected") : "";
+        return `<button type="button" class="doms-btn ${cls}" data-doms="${n}">${n}</button>`;
+      }).join("");
+      wrap.querySelectorAll(".doms-btn").forEach(btn => {
+        btn.addEventListener("click", () => onSelect(Number(btn.dataset.doms)));
+      });
+    }
+
+    function renderFosterBarChart(week, m) {
+      const W = 360, H = 140, padX = 12, bottomY = 114, maxH = 82;
+      const maxKm = Math.max(...m.plannedKmPerDay, ...m.actualKmPerDay, 10);
+      const maxElev = Math.max(...m.plannedElevPerDay, ...m.actualElevPerDay, 200);
+      const colW = (W - padX * 2) / 7;
+
+      document.getElementById("fosterChartWrap").innerHTML = `
+        <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Kilomètres et dénivelé par jour">
+          <line x1="${padX}" y1="${bottomY}" x2="${W - padX}" y2="${bottomY}" stroke="var(--border-subtle)" stroke-width="1"/>
+          ${week.sessions.map((s, i) => {
+            const cx = padX + i * colW + colW / 2;
+            const pKm = m.plannedKmPerDay[i];
+            const aKm = m.actualKmPerDay[i];
+            const pEl = m.plannedElevPerDay[i];
+            const aEl = m.actualElevPerDay[i];
+
+            const pKmH = pKm > 0 ? Math.max(4, (pKm / maxKm) * maxH) : 0;
+            const aKmH = aKm > 0 ? Math.max(4, (aKm / maxKm) * maxH) : 0;
+            const pElH = pEl > 0 ? Math.max(4, (pEl / maxElev) * maxH) : 0;
+            const aElH = aEl > 0 ? Math.max(4, (aEl / maxElev) * maxH) : 0;
+
+            const showKm = aKm > 0 ? aKm : pKm;
+            const showEl = aEl > 0 ? aEl : pEl;
+
+            return `
+              <g>
+                ${pKmH > 0 ? `<rect x="${cx - 14}" y="${bottomY - pKmH}" width="12" height="${pKmH}" rx="4" fill="var(--bg-surface-alt)"/>` : ""}
+                ${aKmH > 0 ? `<rect x="${cx - 14}" y="${bottomY - aKmH}" width="12" height="${aKmH}" rx="4" fill="var(--accent-lime)"/>` : ""}
+                ${pElH > 0 ? `<rect x="${cx + 2}" y="${bottomY - pElH}" width="12" height="${pElH}" rx="4" fill="var(--bg-surface-alt)"/>` : ""}
+                ${aElH > 0 ? `<rect x="${cx + 2}" y="${bottomY - aElH}" width="12" height="${aElH}" rx="4" fill="var(--accent-ochre)"/>` : ""}
+                ${showKm > 0 ? `<text x="${cx - 8}" y="${bottomY - Math.max(pKmH, aKmH) - 5}" text-anchor="middle" font-size="8.5" font-family="var(--font-mono)" fill="var(--text-secondary)">${fmtDecimal(showKm)}</text>` : ""}
+                ${showEl > 0 ? `<text x="${cx + 8}" y="${bottomY - Math.max(pElH, aElH) - 5}" text-anchor="middle" font-size="8.5" font-family="var(--font-mono)" fill="var(--accent-ochre)">${Math.round(showEl)}</text>` : ""}
+                <text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text-secondary)">${s.dayShort}</text>
+              </g>
+            `;
+          }).join("")}
+        </svg>
+      `;
+    }
+
+    /* ========================================================================
+       8. RENDU VUE 4 : CARNET & CHECK-LIST
+       ======================================================================== */
+    function renderJournal() {
+      const entries = [];
+      TRAINING_DATA.weeks.forEach(w => {
+        w.sessions.forEach(s => {
+          const st = getSessionState(s.id);
+          if (st.done || (st.notes && st.notes.trim() !== "")) {
+            entries.push({ week: w, session: s, st });
+          }
+        });
+      });
+
+      document.getElementById("journalCountPill").textContent = `${entries.length} ${entries.length > 1 ? "entrées" : "entrée"}`;
+      const wrap = document.getElementById("journalEntriesList");
+
+      if (entries.length === 0) {
+        wrap.innerHTML = `
+          <div style="padding:20px;text-align:center;border-radius:var(--radius-md);background:var(--bg-surface-alt);color:var(--text-secondary);font-size:0.83rem;">
+            Aucune séance validée pour le moment. Cochez une séance dans l'onglet Séances pour alimenter votre carnet.
+          </div>
+        `;
+      } else {
+        wrap.innerHTML = entries.reverse().map(({ week, session, st }) => {
+          const km = st.actualKm !== "" ? Number(st.actualKm) : session.distanceKm;
+          const el = st.actualElev !== "" ? Number(st.actualElev) : session.elevM;
+          const dur = st.actualDuration !== "" ? Number(st.actualDuration) : session.durationMin;
+          const feeling = st.actualPE !== "" ? getFeelingLabel(st.actualPE) : "";
+          return `
+            <div class="journal-entry">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span class="day-badge">${week.label} · ${session.dayShort} ${session.dateLabel}</span>
+                <span class="pill-tag ${st.done ? "lime" : ""}" style="padding:2px 8px;font-size:0.64rem;">${st.done ? "Validée" : "Note"}</span>
+              </div>
+              <div class="display-title" style="font-size:1.18rem;">${session.title}</div>
+              <div class="tabular" style="font-size:0.74rem;color:var(--text-secondary);">
+                ${dur ? dur + " min" : "OFF"}${km ? " · " + fmtDecimal(km) + " km" : ""}${el ? " · " + el + " m D+" : ""}${!session.isOff && feeling ? " · " + feeling : ""}
+              </div>
+              ${st.notes ? `<div style="font-size:0.82rem;margin-top:2px;">« ${escapeHtml(st.notes)} »</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      let checkedCount = 0;
+      const grid = document.getElementById("gearChecklistGrid");
+      grid.innerHTML = TRAINING_DATA.gearChecklist.map(item => {
+        const isChecked = !!state.checklist[item.id];
+        if (isChecked) checkedCount++;
+        return `
+          <button type="button" class="check-row ${isChecked ? "checked" : ""}" data-gear-id="${item.id}">
+            <span class="mini-check ${isChecked ? "checked" : ""}">
+              ${isChecked ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ""}
+            </span>
+            <span>${item.text}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("checklistCountPill").textContent = `${checkedCount} / ${TRAINING_DATA.gearChecklist.length}`;
+
+      grid.querySelectorAll("[data-gear-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.gearId;
+          state.checklist[id] = !state.checklist[id];
+          saveState();
+          renderJournal();
+        });
+      });
+    }
+
+    /* ========================================================================
+       9. NAVIGATION, THÈME CLAIR/SOMBRE & EXPORT/IMPORT
+       ======================================================================== */
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".view-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `view-${tabId}`);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      requestAnimationFrame(updateNavSlider);
+      renderAll();
+    }
+
+    function applyTheme(theme) {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const resolved = theme || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", resolved);
+      state.theme = resolved;
+
+      const meta = document.getElementById("metaThemeColor");
+      if (meta) meta.setAttribute("content", resolved === "dark" ? "#101714" : "#F2EFE7");
+
+      const icon = document.getElementById("themeIcon");
+      if (icon) {
+        icon.innerHTML = resolved === "dark"
+          ? `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      }
+      saveState();
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        app: "Trail Studio — Métis Trail 2027",
+        exportedAt: new Date().toISOString(),
+        state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `trail-studio-metis2027-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Sauvegarde JSON exportée.");
+    }
+
+    function handleImportJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const importedState = parsed.state || parsed;
+          if (!importedState || typeof importedState !== "object") throw new Error("Format invalide");
+          state = {
+            ...cloneObj(DEFAULT_STATE),
+            ...importedState,
+            gps: { ...DEFAULT_STATE.gps, ...(importedState.gps || {}) }
+          };
+          saveState();
+          applyTheme(state.theme);
+          switchTab(state.activeTab || "dashboard");
+          showToast("Sauvegarde importée.");
+        } catch (err) {
+          showToast("Fichier JSON invalide.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ========================================================================
+       10. MINUTEUR DE RÉCUPÉRATION (COMPATIBLE SAFARI IOS WEB AUDIO)
+       ======================================================================== */
+    const timer = {
+      mode: "countdown",
+      presetSec: 90,
+      remainingSec: 90,
+      elapsedSec: 0,
+      running: false,
+      muted: false,
+      intervalId: null,
+      audioCtx: null
+    };
+
+    function playSoftBeep(doubleBeep = false) {
+      if (timer.muted) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!timer.audioCtx) timer.audioCtx = new Ctx();
+        if (timer.audioCtx.state === "suspended") timer.audioCtx.resume();
+        const now = timer.audioCtx.currentTime;
+        const notes = doubleBeep ? [660, 880] : [587];
+        notes.forEach((freq, i) => {
+          const osc = timer.audioCtx.createOscillator();
+          const gain = timer.audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.001, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.16 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.22);
+          osc.connect(gain);
+          gain.connect(timer.audioCtx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function fmtClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const val = timer.mode === "countdown" ? timer.remainingSec : timer.elapsedSec;
+      const text = fmtClock(val);
+      document.getElementById("timerMiniDisplay").textContent = text;
+      document.getElementById("timerBigDisplay").textContent = text;
+      document.getElementById("timerMiniMode").textContent = timer.mode === "countdown" ? "Récup" : "Chrono";
+      document.getElementById("timerStartPauseBtn").textContent = timer.running ? "Pause" : "Démarrer";
+      document.getElementById("timerStateSub").textContent = timer.running ? "En cours" : (timer.mode === "countdown" && timer.remainingSec === 0 ? "Terminé" : "Prêt");
+
+      const ratio = timer.mode === "countdown"
+        ? (timer.presetSec > 0 ? timer.remainingSec / timer.presetSec : 0)
+        : ((timer.elapsedSec % 60) / 60);
+
+      document.getElementById("timerMiniProgress").style.strokeDashoffset = `${87.96 * (1 - ratio)}`;
+      document.getElementById("timerBigProgress").style.strokeDashoffset = `${364.42 * (1 - ratio)}`;
+
+      document.getElementById("timerPresetsRow").style.display = timer.mode === "countdown" ? "grid" : "none";
+      document.getElementById("modeCountdownBtn").classList.toggle("active", timer.mode === "countdown");
+      document.getElementById("modeStopwatchBtn").classList.toggle("active", timer.mode === "stopwatch");
+      document.getElementById("liveTimer").classList.toggle("is-running", timer.running);
+    }
+
+    function toggleTimerRun() {
+      if (timer.running) {
+        clearInterval(timer.intervalId);
+        timer.running = false;
+      } else {
+        if (timer.mode === "countdown" && timer.remainingSec <= 0) {
+          timer.remainingSec = timer.presetSec;
+        }
+        timer.running = true;
+        playSoftBeep(false);
+        timer.intervalId = setInterval(() => {
+          if (timer.mode === "countdown") {
+            timer.remainingSec = Math.max(0, timer.remainingSec - 1);
+            if (timer.remainingSec === 0) {
+              clearInterval(timer.intervalId);
+              timer.running = false;
+              playSoftBeep(true);
+              showToast("Récupération terminée.");
+            }
+          } else {
+            timer.elapsedSec++;
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timer.intervalId);
+      timer.running = false;
+      timer.remainingSec = timer.presetSec;
+      timer.elapsedSec = 0;
+      updateTimerUI();
+    }
+
+    function openTimerWidget() {
+      document.getElementById("liveTimer").classList.add("open");
+    }
+
+    function startPresetTimer(sec) {
+      timer.mode = "countdown";
+      timer.presetSec = sec;
+      resetTimer();
+      document.querySelectorAll("#timerPresetsRow .preset-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.sec) === sec);
+      });
+      openTimerWidget();
+      toggleTimerRun();
+    }
+
+    /* ========================================================================
+       11. INITIALISATION GLOBALE (PROTÉGÉE PAR TRY/CATCH)
+       ======================================================================== */
+    function renderAll() {
+      renderWeekSwitcher();
+      renderDashboard();
+      renderProgram();
+      renderLoadView();
+      renderJournal();
+    }
+
+    function initApp() {
+      try {
+        applyTheme(state.theme);
+
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById("goLoadFromDashBtn").addEventListener("click", () => switchTab("load"));
+        document.getElementById("goProgramFromDashBtn").addEventListener("click", () => switchTab("program"));
+
+        document.querySelectorAll("#sessionFilters .filter-chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.activeFilter = btn.dataset.filter;
+            renderProgram();
+          });
+        });
+
+        document.getElementById("themeToggleBtn").addEventListener("click", () => {
+          applyTheme(state.theme === "dark" ? "light" : "dark");
+        });
+
+        document.getElementById("openGpsCalibBtn").addEventListener("click", () => {
+          switchTab("load");
+          setTimeout(() => {
+            const card = document.getElementById("gpsCalibrationCard");
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 90);
+        });
+
+        document.getElementById("toggleGpsReadyBtn").addEventListener("click", () => {
+          state.gps.calibrated = !state.gps.calibrated;
+          saveState();
+          renderAll();
+          showToast(state.gps.calibrated ? "Allures Montre GPS activées." : "Retour aux allures estimées.");
+        });
+
+        document.getElementById("saveCalibrationBtn").addEventListener("click", () => {
+          state.gps.fcRepos = document.getElementById("inputFcRepos").value.trim();
+          state.gps.demiCooperM = document.getElementById("inputDemiCooper").value.trim();
+          state.gps.fcMax = document.getElementById("inputFcMax").value.trim();
+          if (state.gps.fcMax || state.gps.demiCooperM) {
+            state.gps.calibrated = true;
+          }
+          saveState();
+          renderAll();
+          showToast("Toutes vos allures & FC ont été mises à jour.");
+        });
+
+        document.getElementById("journalExportBtn").addEventListener("click", exportBackupJson);
+        document.getElementById("journalImportBtn").addEventListener("click", () => {
+          document.getElementById("importFileInput").click();
+        });
+        document.getElementById("importFileInput").addEventListener("change", e => {
+          handleImportJson(e.target.files[0]);
+          e.target.value = "";
+        });
+
+        const modal = document.getElementById("confirmModal");
+        document.getElementById("resetDataBtn").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("cancelResetBtn").addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", e => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+        document.getElementById("confirmResetBtn").addEventListener("click", () => {
+          const keepTheme = state.theme;
+          state = cloneObj(DEFAULT_STATE);
+          state.theme = keepTheme;
+          saveState();
+          modal.classList.remove("open");
+          renderAll();
+          showToast("Carnet réinitialisé.");
+        });
+
+        document.getElementById("expandTimerBtn").addEventListener("click", openTimerWidget);
+        document.getElementById("collapseTimerBtn").addEventListener("click", () => {
+          document.getElementById("liveTimer").classList.remove("open");
+        });
+        document.getElementById("timerStartPauseBtn").addEventListener("click", toggleTimerRun);
+        document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
+        document.getElementById("modeCountdownBtn").addEventListener("click", () => {
+          timer.mode = "countdown";
+          resetTimer();
+        });
+        document.getElementById("modeStopwatchBtn").addEventListener("click", () => {
+          timer.mode = "stopwatch";
+          resetTimer();
+        });
+        document.getElementById("timerMuteBtn").addEventListener("click", () => {
+          timer.muted = !timer.muted;
+          document.getElementById("muteIcon").style.opacity = timer.muted ? "0.4" : "1";
+          showToast(timer.muted ? "Son coupé." : "Bip sonore activé.");
+        });
+        document.querySelectorAll("#timerPresetsRow .preset-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            timer.presetSec = Number(btn.dataset.sec);
+            document.querySelectorAll("#timerPresetsRow .preset-btn").forEach(b => {
+              b.classList.toggle("active", Number(b.dataset.sec) === timer.presetSec);
+            });
+            resetTimer();
+          });
+        });
+
+        window.addEventListener("resize", () => requestAnimationFrame(updateNavSlider));
+        if (window.ResizeObserver) {
+          new ResizeObserver(() => requestAnimationFrame(updateNavSlider)).observe(document.getElementById("mainNav"));
+        }
+
+        switchTab(state.activeTab || "dashboard");
+        updateTimerUI();
+      } catch (err) {
+        console.error(err);
+        showToast("Erreur d'initialisation locale.");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
